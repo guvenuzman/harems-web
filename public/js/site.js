@@ -25,7 +25,11 @@
     if (!v) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function label() { b.textContent = v.paused ? b.dataset.play : b.dataset.pause; }
-    if (reduce) { v.removeAttribute('autoplay'); v.pause(); }
+    // Masaüstünde kendiliğinden oynar; mobilde, veri tasarrufunda ve hareket azaltmada düğmeyle.
+    var save = navigator.connection && navigator.connection.saveData;
+    if (v.hasAttribute('data-autoplay') && !reduce && !save && window.matchMedia('(min-width: 961px)').matches) {
+      v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }
     v.addEventListener('play', label); v.addEventListener('pause', label); label();
     b.addEventListener('click', function () { v.paused ? v.play() : v.pause(); });
   });
