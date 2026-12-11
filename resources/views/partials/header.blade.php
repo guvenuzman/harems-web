@@ -1,0 +1,21 @@
+@php($r = request()->route()?->getName() ?? '')
+@php($alts = alternate_urls())
+<header class="site-header">
+  <div class="wrap bar-in">
+    <a class="logo" href="{{ lroute('home') }}"><img src="{{ asset('img/harems-logo.png') }}" alt="Harem's Ottoman" width="132" height="32"><span class="sr-only">{{ __('Ana sayfa') }}</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">{{ __('Menü') }}</button>
+    <nav class="nav" id="main-nav" aria-label="{{ __('Ana menü') }}">
+      @foreach (['products' => __('Ürünler'), 'brand' => __('Markamız'), 'stores' => __('Nereden alınır'), 'world' => __('Dünyada Harems'), 'dealer' => __('Bayilik'), 'contact' => __('İletişim')] as $name => $label)
+        <a href="{{ lroute($name) }}" @if (str_ends_with($r, '.'.$name) || ($name === 'dealer' && str_ends_with($r, '.distributor'))) aria-current="page" @endif>{{ $label }}</a>
+      @endforeach
+    </nav>
+    @if (count($alts) > 1)
+    <nav class="langs" aria-label="{{ __('Dil seçimi') }}">
+      @foreach ($alts as $code => $href)
+        <a href="{{ $href }}" hreflang="{{ $code }}" lang="{{ $code }}" title="{{ config("site.locales.$code.name") }}" @if ($code === app()->getLocale()) aria-current="true" @endif>{{ config("site.locales.$code.short") }}</a>
+      @endforeach
+    </nav>
+    @endif
+  </div>
+  <div class="gold-line"></div>
+</header>
