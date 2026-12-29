@@ -30,15 +30,30 @@ class HaremsSiteTest extends TestCase
         return [
             'id' => $id, 'name' => $name, 'slug' => "urun-$id", 'permalink' => "https://store.test/urun/urun-$id/",
             'short_description' => '<p>Kısa &amp; öz</p>', 'is_in_stock' => $stock,
-            'prices' => ['price' => '19900', 'currency_code' => 'TRY'],
+            'prices' => ['price' => '19900', 'regular_price' => '19900', 'currency_code' => 'TRY', 'currency_minor_unit' => 2, 'currency_prefix' => '₺ ', 'currency_suffix' => ''],
             'images' => [['src' => "https://store.test/img/$id.jpg"]],
-            'categories' => [['id' => 1, 'name' => ucfirst($cat), 'slug' => $cat]],
+            'categories' => [['id' => 1, 'name' => ucfirst($cat), 'slug' => $cat, 'link' => "https://store.test/urunlerimiz/$cat/"]],
         ];
+    }
+
+    protected function fakeStore(array $productPages): void
+    {
+        Http::fake(function ($request) use (&$productPages) {
+            if (str_contains($request->url(), '/products/categories')) {
+                return Http::response([
+                    ['id' => 1, 'name' => 'Sabun', 'slug' => 'sabun', 'parent' => 0, 'count' => 1, 'permalink' => 'https://store.test/urunlerimiz/sabun/', 'image' => null],
+                    ['id' => 2, 'name' => 'Serum', 'slug' => 'serum', 'parent' => 0, 'count' => 1, 'permalink' => 'https://store.test/urunlerimiz/serum/', 'image' => null],
+                ]);
+            }
+            $page = array_shift($productPages) ?? [];
+
+            return Http::response($page, 200, ['X-WP-TotalPages' => '1']);
+        });
     }
 
     public function test_pages_render_in_both_languages(): void
     {
-        foreach (['/', '/urunler', '/urunler/sabunlar', '/markamiz', '/nereden-alinir', '/dunyada-harems', '/bayilik', '/distributorluk', '/iletisim',
+        foreach (['/', '/urunler', '/markamiz', '/nereden-alinir', '/dunyada-harems', '/bayilik', '/distributorluk', '/iletisim',
             '/en', '/en/products', '/en/our-brand', '/en/where-to-buy', '/en/harems-worldwide', '/en/dealership', '/en/distributorship', '/en/contact'] as $url) {
             $this->get($url)->assertOk();
         }
@@ -47,18 +62,20 @@ class HaremsSiteTest extends TestCase
         $this->get('/sitemap.xml')->assertOk()->assertSee('/en/distributorship');
     }
 
-    public function test_store_sync_imports_products_without_prices_and_keeps_panel_choices(): void
+    public function test_store_sync_imports_products_prices_and_categories_and_keeps_panel_choices(): void
     {
-        Http::fake(['store.test/*' => Http::sequence()
-            ->push([$this->wooProduct(11, 'Nar Sabunu', 'sabun'), $this->wooProduct(12, 'C Vitamini Serumu', 'serum', false)], 200, ['X-WP-TotalPages' => '1'])
-            ->push([$this->wooProduct(11, 'Nar Sabunu 100 g', 'sabun')], 200, ['X-WP-TotalPages' => '1'])]);
+        $this->fakeStore([
+            [$this->wooProduct(11, 'Nar Sabunu', 'sabun'), $this->wooProduct(12, 'C Vitamini Serumu', 'serum', false)],
+            [$this->wooProduct(11, 'Nar Sabunu 100 g', 'sabun')],
+        ]);
 
         $this->artisan('store:sync')->assertSuccessful();
         $this->assertSame(2, Product::count());
         $p = Product::where('woo_id', 11)->first();
         $this->assertSame('Nar Sabunu', $p->name['tr']);
         $this->assertSame('Kısa & öz', $p->short_description['tr']);
-        $this->assertStringNotContainsString('19900', json_encode($p->getAttributes()));
+        $this->assertSame(19900, $p->price);
+        $this->assertSame('₺ 199,00', $p->priceLabel());
 
         // Panel seçimi ve çeviri ikinci eşitlemede korunur; mağazadan kalkan ürün silinir.
         $p->update(['is_featured' => true, 'name' => ['tr' => 'Nar Sabunu', 'en' => 'Pomegranate Soap']]);
@@ -69,10 +86,14 @@ class HaremsSiteTest extends TestCase
         $this->assertSame('Pomegranate Soap', $p->name['en']);
         $this->assertSame(1, Product::count());
 
-        // Koleksiyon sayfası mağaza kategorisine göre süzer, Satın al bağlantısı mağazaya gider.
-        $this->get('/urunler/sabunlar')->assertSee('Nar Sabunu 100 g')->assertSee('https://store.test/urun/urun-11/?utm_source', false);
-        $this->get('/urunler/cilt-bakim')->assertDontSee('Nar Sabunu');
+        // Kategori süzgeci mağaza grubuna göre çalışır; kart tam ürün adresine gider.
+        $this->get('/')->assertSee('Sabun')->assertSee('https://store.test/urunlerimiz/sabun/', false);
+        $this->get('/urunler')->assertSee('Nar Sabunu 100 g')->assertSee('₺ 199,00')->assertSee('https://store.test/urun/urun-11/', false);
+        $this->get('/urunler/sabun')->assertSee('Nar Sabunu 100 g')->assertSee('https://store.test/urunlerimiz/sabun/', false);
+        $this->get('/urunler/serum')->assertDontSee('Nar Sabunu');
+        $this->get('/urunler/sabunlar')->assertNotFound();
         $this->get('/en/products')->assertSee('Pomegranate Soap');
+        $this->get('/urunler')->assertDontSee('utm_source', false);
     }
 
     public function test_failed_sync_keeps_existing_products(): void

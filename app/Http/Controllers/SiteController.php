@@ -9,6 +9,7 @@ use App\Models\Page;
 use App\Models\Product;
 use App\Models\ProductGroup;
 use App\Models\SalesChannel;
+use App\Models\StoreCategory;
 use Illuminate\Http\Response;
 
 class SiteController extends Controller
@@ -22,9 +23,11 @@ class SiteController extends Controller
         if ($featured->isEmpty()) {
             $featured = Product::visible()->limit(8)->get();
         }
+        $storeCategories = StoreCategory::roots()->get();
 
         return view('site.home', [
             'collections' => ProductGroup::visible()->get(),
+            'storeCategories' => $storeCategories,
             'featured' => $featured,
             'channels' => SalesChannel::visible()->get(),
             'countries' => Country::visible()->get(),
@@ -34,17 +37,46 @@ class SiteController extends Controller
 
     public function products(?string $collection = null)
     {
-        $collections = ProductGroup::visible()->get();
-        $current = $collection ? $collections->firstWhere('slug', $collection) ?? abort(404) : null;
+        $roots = StoreCategory::roots()->get();
+        $current = $collection ? StoreCategory::listed()->where('slug', $collection)->first() ?? abort(404) : null;
         $query = Product::visible();
         if ($current) {
-            $query->inCollection($current);
+            $query->inCategorySlugs($current->descendantSlugs());
+        }
+
+        $products = $query->get();
+        $groups = [];
+        if (! $current) {
+            $assigned = [];
+            foreach ($roots as $root) {
+                $slugs = $root->descendantSlugs();
+                $items = $products->filter(function (Product $product) use ($slugs, &$assigned) {
+                    if (isset($assigned[$product->id])) {
+                        return false;
+                    }
+                    $hit = collect($product->categories ?? [])->pluck('slug')->intersect($slugs)->isNotEmpty();
+                    if ($hit) {
+                        $assigned[$product->id] = true;
+                    }
+
+                    return $hit;
+                })->values();
+                if ($items->isNotEmpty()) {
+                    $groups[] = ['category' => $root, 'products' => $items];
+                }
+            }
+            $rest = $products->reject(fn (Product $product) => isset($assigned[$product->id]))->values();
+            if ($rest->isNotEmpty()) {
+                $groups[] = ['category' => null, 'products' => $rest];
+            }
         }
 
         return view('site.products', [
-            'collections' => $collections,
+            'collections' => $roots,
+            'children' => $current ? ($current->parent_woo_id ? StoreCategory::listed()->where('parent_woo_id', $current->parent_woo_id)->get() : $current->children()) : collect(),
             'current' => $current,
-            'products' => $query->paginate(24),
+            'products' => $products,
+            'groups' => $groups,
         ]);
     }
 
@@ -96,8 +128,8 @@ class SiteController extends Controller
             foreach (['home', 'products', 'brand', 'stores', 'world', 'dealer', 'distributor', 'contact'] as $name) {
                 $urls[] = route("$loc.$name");
             }
-            foreach (ProductGroup::visible()->get() as $g) {
-                $urls[] = route("$loc.products", $g->slug);
+            foreach (StoreCategory::listed()->get() as $category) {
+                $urls[] = route("$loc.products", $category->slug);
             }
             foreach (Page::where('is_active', true)->whereNotIn('slug', self::FIXED_PAGES)->get() as $p) {
                 $urls[] = route("$loc.page", $p->slug);

@@ -66,18 +66,18 @@
       <span class="trust-label">{{ __('Dünyada Harems') }}</span>
     </div>
     <div class="trust-item reveal">
-      <span class="s trust-value gold-shine">{{ $collections->count() ?: '—' }}</span>
-      <span class="trust-label">{{ __('Koleksiyonlar') }}</span>
+      <span class="s trust-value gold-shine">{{ $storeCategories->count() ?: '—' }}</span>
+      <span class="trust-label">{{ __('Ürün grupları') }}</span>
     </div>
   </div>
 </section>
 @endif
 
-@if ($collections->count())
+@if ($storeCategories->count())
 <section class="sec cream-sec">
   <div class="wrap">
-    <div class="head reveal"><p class="eyebrow c">{{ __('Koleksiyonlar') }}</p><img class="ornament" src="{{ asset('img/ornament-divider.svg') }}" alt="" width="220" height="22"><h2 class="h2 s">{{ __('Ritüelinize göre seçin') }}</h2></div>
-    @include('sections.collection-tiles')
+    <div class="head reveal"><p class="eyebrow c">{{ __('Ürün grupları') }}</p><img class="ornament" src="{{ asset('img/ornament-divider.svg') }}" alt="" width="220" height="22"><h2 class="h2 s">{{ __('Mağazadaki kategoriler') }}</h2></div>
+    @include('sections.store-categories')
   </div>
 </section>
 @endif

@@ -19,6 +19,7 @@ class Product extends Model
         'in_stock' => 'boolean',
         'is_featured' => 'boolean',
         'is_hidden' => 'boolean',
+        'on_sale' => 'boolean',
         'synced_at' => 'datetime',
     ];
 
@@ -31,6 +32,14 @@ class Product extends Model
     public function scopeInCollection(Builder $q, ProductGroup $group): Builder
     {
         $slugs = array_filter(array_map('trim', explode(',', (string) $group->woo_category)));
+
+        return $q->inCategorySlugs($slugs);
+    }
+
+    /** Verilen kategori kısa adlarından birine giren ürünler. */
+    public function scopeInCategorySlugs(Builder $q, array $slugs): Builder
+    {
+        $slugs = array_values(array_filter($slugs));
         if (! $slugs) {
             return $q->whereRaw('1 = 0');
         }
@@ -47,11 +56,47 @@ class Product extends Model
         return $this->categories[0]['name'] ?? null;
     }
 
-    /** Satın al bağlantısı: mağazadaki ürün sayfası, kaynağı belli olsun diye utm ile. */
+    /** Mağazadaki ürün sayfasının adresi. */
     public function buyUrl(): string
     {
-        $sep = str_contains($this->permalink, '?') ? '&' : '?';
+        return (string) $this->permalink;
+    }
 
-        return $this->permalink.$sep.'utm_source=haremskozmetik.com&utm_medium=referral&utm_campaign=vitrin';
+    /** Mağazanın verdiği fiyat. Yoksa null; tutar uydurulmaz. */
+    public function priceLabel(): ?string
+    {
+        if ($this->price_min !== null && $this->price_max !== null && (int) $this->price_min !== (int) $this->price_max) {
+            return $this->formatMinor((int) $this->price_min).' – '.$this->formatMinor((int) $this->price_max);
+        }
+        if ($this->price === null) {
+            return null;
+        }
+
+        return $this->formatMinor((int) $this->price);
+    }
+
+    public function regularPriceLabel(): ?string
+    {
+        if (! $this->on_sale || $this->regular_price === null || $this->price === null) {
+            return null;
+        }
+        if ((int) $this->regular_price === (int) $this->price) {
+            return null;
+        }
+
+        return $this->formatMinor((int) $this->regular_price);
+    }
+
+    protected function formatMinor(int $minor): string
+    {
+        $digits = $this->currency_minor_unit ?? 2;
+        $amount = number_format($minor / (10 ** $digits), $digits, ',', '.');
+        $prefix = (string) ($this->currency_prefix ?? '');
+        $suffix = (string) ($this->currency_suffix ?? '');
+        if ($prefix === '' && $suffix === '' && $this->currency_code) {
+            $suffix = ' '.$this->currency_code;
+        }
+
+        return $prefix.$amount.$suffix;
     }
 }

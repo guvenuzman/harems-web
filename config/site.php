@@ -30,7 +30,7 @@ return [
         'contact' => ['tr' => 'iletisim', 'en' => 'contact'],
     ],
 
-    // Ürün vitrini bu WooCommerce mağazasından çekilir (Store API, anahtar gerekmez, fiyat alınmaz).
+    // Ürün vitrini bu WooCommerce mağazasından çekilir (Store API, anahtar gerekmez).
     'store_url' => rtrim(env('SITE_STORE_URL', 'https://haremsstore.com'), '/'),
 
     // Yüklenen dosyalar için public/uploads (cPanel'de symlink gerekmez).

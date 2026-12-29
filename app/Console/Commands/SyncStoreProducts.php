@@ -8,7 +8,7 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
 #[Signature('store:sync')]
-#[Description('haremsstore.com ürünlerini vitrine çeker (fiyat hariç)')]
+#[Description('haremsstore.com ürün ve kategorilerini vitrine çeker')]
 class SyncStoreProducts extends Command
 {
     public function handle(StoreSync $sync): int
@@ -20,7 +20,7 @@ class SyncStoreProducts extends Command
 
             return self::FAILURE;
         }
-        $this->info("Yeni: {$r['created']}, güncellenen: {$r['updated']}, kaldırılan: {$r['removed']}");
+        $this->info("Yeni: {$r['created']}, güncellenen: {$r['updated']}, kaldırılan: {$r['removed']}, kategori: {$r['categories']}");
 
         return self::SUCCESS;
     }
