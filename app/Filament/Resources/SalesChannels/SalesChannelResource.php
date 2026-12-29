@@ -56,7 +56,8 @@ class SalesChannelResource extends Resource
             Section::make()->columns(2)->schema([
                 TextInput::make('name')->label('Ad')->required(),
                 TextInput::make('url')->label('Mağaza bağlantısı')->url(),
-                FileUpload::make('logo')->label('Logo')->disk('uploads')->directory('channels')->image()->imageEditor()->maxSize(4096),
+                FileUpload::make('logo')->label('Logo')->disk('uploads')->directory('channels')->image()->imageEditor()->maxSize(4096)
+                    ->helperText('Yeni logo yüklenebilir. Kayıtlı logo yoksa sitede kanal adına göre varsayılan logo kullanılır.'),
                 Toggle::make('is_active')->label('Yayında')->default(true),
                 TextInput::make('sort')->label('Sıra')->numeric()->default(0),
             ]),

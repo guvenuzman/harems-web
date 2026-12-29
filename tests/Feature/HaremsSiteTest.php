@@ -77,6 +77,17 @@ class HaremsSiteTest extends TestCase
         $this->get('/en/kvkk')->assertOk()->assertSee('the Turkish text prevails');
         $this->get('/ru/cerez-politikasi')->assertOk()->assertSee('турецкого уведомления');
         $this->get('/ar/kvkk')->assertOk()->assertSee('النص التركي');
+        $this->get('/nereden-alinir')->assertOk()
+            ->assertSee('Rossmann')
+            ->assertSee('/img/channels/rossmann.svg', false)
+            ->assertSee('https://www.rossmann.com.tr/', false)
+            ->assertSee('https://www.hepsiburada.com/magaza/haremsstore', false)
+            ->assertSee('https://www.trendyol.com/magaza/haremsstore-m-230506', false)
+            ->assertDontSee('Gratis')
+            ->assertDontSee('Eczaneler');
+        $this->get('/')->assertSee('/img/channels/trendyol.svg', false)->assertDontSee('Gratis');
+        $this->get('/en/where-to-buy')->assertSee('In stores and online')->assertSee('Rossmann');
+        $this->get('/ar/where-to-buy')->assertSee('Rossmann')->assertDontSee('Gratis');
     }
 
     public function test_store_sync_imports_products_prices_and_categories_and_keeps_panel_choices(): void

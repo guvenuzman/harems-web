@@ -1,7 +1,7 @@
-@extends('layouts.site', ['title' => __('Nereden alınır'), 'description' => __('Harem\'s ürünlerini eczanelerde, Gratis mağazalarında ve Trendyol, Hepsiburada, N11 gibi online mağazalarda bulabilirsiniz.')])
+@extends('layouts.site', ['title' => __('Nereden alınır'), 'description' => __('Harem\'s ürünlerini haremsstore.com, Trendyol, Hepsiburada, N11, Farmazon ve Rossmann üzerinden bulabilirsiniz.')])
 
 @section('hero')
-@include('partials.page-head', ['eyebrow' => __('Nereden alınır'), 'heading' => __('Eczanelerde, mağazalarda ve online'), 'intro' => __('Harem\'s ürünleri Türkiye\'de büyük ecza depoları aracılığıyla eczanelerde, Gratis mağazalarında ve online mağazalarda satılıyor.')])
+@include('partials.page-head', ['eyebrow' => __('Nereden alınır'), 'heading' => __('Mağazalarda ve online'), 'intro' => __('Harem\'s ürünlerini haremsstore.com, Trendyol, Hepsiburada, N11, Farmazon ve Rossmann üzerinden inceleyebilirsiniz.')])
 @endsection
 
 @section('content')
