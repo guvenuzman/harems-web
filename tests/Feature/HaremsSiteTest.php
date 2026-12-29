@@ -59,7 +59,12 @@ class HaremsSiteTest extends TestCase
             '/ar', '/ar/products', '/ar/our-brand', '/ar/where-to-buy', '/ar/harems-worldwide', '/ar/dealership', '/ar/distributorship', '/ar/contact'] as $url) {
             $this->get($url)->assertOk();
         }
-        $this->get('/')->assertSee('Sultanların güzelliğini, Torosların doğallığı ile keşfedin.');
+        $this->get('/')->assertSee('Sultanların güzelliğini, Torosların doğallığı ile keşfedin.')
+            ->assertSee('data-hero-slider', false)
+            ->assertSee('/img/hero/slide-1.webp', false)
+            ->assertSee('https://www.haremsstore.com/haremsstore-magazasi/', false)
+            ->assertDontSee('wp-content/uploads/2026/10/sungerli-sabunlar.png', false);
+        $this->get('/ar')->assertSee('data-hero-slider', false)->assertSee('الشريحة التالية');
         $this->get('/ru')->assertSee('lang="ru"', false)->assertSee('Продукция')->assertSee('>TR<', false)->assertSee('>EN<', false)->assertSee('>RU<', false)->assertSee('>AR<', false);
         $this->get('/ar')->assertSee('lang="ar"', false)->assertSee('dir="rtl"', false)->assertSee('المنتجات')->assertSee('noto-naskh-arabic', false);
         $this->get('/')->assertSee('hreflang="ru"', false)->assertSee('hreflang="ar"', false);

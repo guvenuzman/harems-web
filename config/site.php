@@ -64,6 +64,14 @@ return [
         ],
     ],
 
+    // haremsstore.com ana sayfa slaytları. Panelde slayt yoksa bunlar gösterilir.
+    'hero_slides' => [
+        ['image' => 'img/hero/slide-1.webp', 'image_mobile' => 'img/hero/slide-1-m.webp', 'url' => 'https://www.haremsstore.com/haremsstore-magazasi/', 'alt' => "Harem's ile Doğal Bakım"],
+        ['image' => 'img/hero/slide-2.webp', 'image_mobile' => 'img/hero/slide-2-m.webp', 'url' => 'https://www.haremsstore.com/urunlerimiz/cilt-bakim-urunleri/', 'alt' => 'Cildiniz İçin Yoğun Nemlendirme'],
+        ['image' => 'img/hero/slide-3.webp', 'image_mobile' => 'img/hero/slide-3-m.webp', 'url' => 'https://www.haremsstore.com/urunlerimiz/cilt-bakim-urunleri/gunes-urunleri/', 'alt' => 'Güneş Korumasını Keşfedin'],
+        ['image' => 'img/hero/slide-4.webp', 'image_mobile' => 'img/hero/slide-4-m.webp', 'url' => 'https://www.haremsstore.com/urunlerimiz/cilt-bakim-urunleri/yuz-bakim-kremleri/', 'alt' => 'Kırışıklık Karşıtı Cilt Bakımı'],
+    ],
+
     // Yüklenen dosyalar için public/uploads (cPanel'de symlink gerekmez).
     'upload_disk' => 'uploads',
 ];
