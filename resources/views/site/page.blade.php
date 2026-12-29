@@ -5,5 +5,10 @@
 @endsection
 
 @section('content')
-<section class="sec"><div class="wrap"><div class="prose">{!! $page->t('body') !!}</div></div></section>
+@php
+    $body = $page->t('body') ?? '';
+    $address = setting('contact.address') ?: '[Şirket adresi panelden eklenecek]';
+    $body = str_replace('[[CONTACT_ADDRESS]]', nl2br(e($address)), $body);
+@endphp
+<section class="sec"><div class="wrap"><div class="prose">{!! $body !!}</div></div></section>
 @endsection
