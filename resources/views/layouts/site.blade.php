@@ -52,7 +52,7 @@
     'email' => setting('contact.email', 'info@haremskozmetik.com'),
     'telephone' => setting('contact.phone', '+90 242 321 48 35'),
     'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Topçular, Aspendos Blv. No:157', 'postalCode' => '07300', 'addressLocality' => 'Muratpaşa', 'addressRegion' => 'Antalya', 'addressCountry' => 'TR'],
-    'sameAs' => array_values(array_filter((array) setting('social', []))),
+    'sameAs' => array_values(social_links()),
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @stack('head')
 </head>

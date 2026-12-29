@@ -76,6 +76,12 @@ return [
         ['image' => 'img/hero/banner-8.webp', 'image_mobile' => 'img/hero/banner-8-m.webp', 'url' => 'https://www.haremsstore.com/urunlerimiz/sac-bakim/sampuan/', 'alt' => 'Pure Care şampuanlar'],
     ],
 
+    // Panelde sosyal adres yoksa bunlar gösterilir. Facebook, Harot ile aynı sayfadır.
+    'social' => [
+        'instagram' => 'https://www.instagram.com/haremskozmetik/',
+        'facebook' => 'https://www.facebook.com/harotkozmetik',
+    ],
+
     // Yüklenen dosyalar için public/uploads (cPanel'de symlink gerekmez).
     'upload_disk' => 'uploads',
 ];

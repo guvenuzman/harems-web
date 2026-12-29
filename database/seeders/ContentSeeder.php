@@ -51,6 +51,7 @@ class ContentSeeder extends Seeder
                 'address' => "Topçular, Aspendos Blv. No:157\n07300 Muratpaşa / Antalya",
                 'hours' => ['tr' => 'Pzt–Cuma 09:00–17:00', 'en' => 'Mon–Fri 09:00–17:00 (GMT+3)'],
             ],
+            'social' => config('site.social'),
             'video' => [
                 'mp4' => $this->asset('uretim.mp4', 'video'),
                 'poster' => $this->asset('uretim-poster.jpg', 'video'),

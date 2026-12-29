@@ -23,6 +23,28 @@ if (! function_exists('lslug')) {
     }
 }
 
+if (! function_exists('social_links')) {
+    /**
+     * Dolu sosyal medya adresleri. Panel kaydı yoksa yapılandırmadaki varsayılanlar kullanılır.
+     *
+     * @return array<string, string>
+     */
+    function social_links(): array
+    {
+        $saved = \App\Models\Setting::get('social');
+        $source = is_array($saved) ? $saved : config('site.social', []);
+        $links = [];
+        foreach (['instagram', 'facebook', 'youtube', 'linkedin', 'tiktok', 'x'] as $network) {
+            $url = $source[$network] ?? null;
+            if (filled($url)) {
+                $links[$network] = (string) $url;
+            }
+        }
+
+        return $links;
+    }
+}
+
 if (! function_exists('setting')) {
     /** Panelden yönetilen ayar ("contact.phone" gibi). */
     function setting(string $key, mixed $default = null): mixed
