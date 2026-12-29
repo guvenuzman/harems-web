@@ -1,9 +1,9 @@
-/* Harem's: menü, yapışkan başlık, belge büyütme, video, form odaklama. */
+/* Harem's: menü, başlık, ışıltı, kaydırma, belge, video, form. */
 (function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var header = document.getElementById('site-header');
   var btn = document.querySelector('.menu-btn');
   var nav = document.getElementById('main-nav');
-  var label = btn && btn.querySelector('.menu-btn-label');
 
   function setMenu(open) {
     if (!btn || !nav) return;
@@ -31,6 +31,29 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  var reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  var stage = document.querySelector('[data-parallax]');
+  if (stage && !reduce) {
+    window.addEventListener('scroll', function () {
+      var y = Math.min(window.scrollY, 480);
+      stage.style.transform = 'translateY(' + (y * 0.06) + 'px)';
+    }, { passive: true });
+  }
+
   var box = document.getElementById('lightbox');
   if (box && box.showModal) {
     var img = box.querySelector('img');
@@ -48,7 +71,6 @@
   document.querySelectorAll('[data-video-toggle]').forEach(function (b) {
     var v = document.getElementById(b.getAttribute('data-video-toggle'));
     if (!v) return;
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function labelVideo() { b.textContent = v.paused ? b.dataset.play : b.dataset.pause; }
     var save = navigator.connection && navigator.connection.saveData;
     if (v.hasAttribute('data-autoplay') && !reduce && !save && window.matchMedia('(min-width: 961px)').matches) {

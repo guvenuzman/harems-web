@@ -2,7 +2,7 @@
 @php($alts = alternate_urls())
 <header class="site-header" id="site-header">
   <div class="wrap bar-in">
-    <a class="logo" href="{{ lroute('home') }}"><img src="{{ asset('img/harems-logo.png') }}" alt="Harem's Ottoman" width="148" height="36"><span class="sr-only">{{ __('Ana sayfa') }}</span></a>
+    <a class="logo" href="{{ lroute('home') }}"><img src="{{ asset('img/harems-logo-gold.png') }}" alt="Harem's Ottoman" width="148" height="36"><span class="sr-only">{{ __('Ana sayfa') }}</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="{{ __('Menü') }}" data-menu-open="{{ __('Menü') }}" data-menu-close="{{ __('Menüyü kapat') }}">
       <span class="menu-btn-bars" aria-hidden="true"></span>
       <span class="menu-btn-label">{{ __('Menü') }}</span>

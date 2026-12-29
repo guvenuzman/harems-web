@@ -5,7 +5,7 @@
 @endsection
 
 @section('content')
-<section class="sec">
+<section class="sec products-sec">
   <div class="wrap">
     @if ($collections->count())
     <nav class="filters" aria-label="{{ __('Koleksiyonlar') }}">
@@ -27,7 +27,7 @@
         <p class="lead">{{ __('Bu koleksiyondaki ürünleri online mağazamızda görebilirsiniz.') }}</p>
       </div>
     @endif
-    <p class="center store-cta"><a class="btn btn-ink" href="{{ config('site.store_url') }}" target="_blank" rel="noopener">{{ __(':store\'a git', ['store' => parse_url(config('site.store_url'), PHP_URL_HOST)]) }} ↗</a></p>
+    <p class="center store-cta"><a class="btn btn-gold" href="{{ config('site.store_url') }}" target="_blank" rel="noopener">{{ __(':store\'a git', ['store' => parse_url(config('site.store_url'), PHP_URL_HOST)]) }} ↗</a></p>
   </div>
 </section>
 @endsection

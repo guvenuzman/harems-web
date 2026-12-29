@@ -10,7 +10,7 @@
     <div class="story-img" style="margin-top:14px"><div class="arch"><img src="{{ upload_url($page?->image) ?? asset('img/hikaye.webp') }}" alt="{{ __('Harem\'s yüz ve dekolte bakım kremleri') }}" loading="lazy" width="440" height="586"></div></div>
     <div class="prose">
       {!! $page?->t('body') ?: '<p>'.e(__('Toros dağlarının bitkilerini hamam geleneğiyle ve bugünün cilt bakımı bilgisiyle buluşturuyoruz. Ürünlerimiz 1995\'ten beri kozmetik üreten kardeş firmamız Harot Kozmetik\'in tesisinde, ISO 22716 iyi üretim uygulamalarına göre üretilir.')).'</p>' !!}
-      <p class="s quote" style="color:var(--gold-text)">“{{ __('Sultanların güzelliğini, Torosların doğallığı ile keşfedin.') }}”</p>
+      <p class="s quote">“{{ __('Sultanların güzelliğini, Torosların doğallığı ile keşfedin.') }}”</p>
     </div>
   </div>
 </section>

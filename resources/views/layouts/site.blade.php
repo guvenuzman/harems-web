@@ -27,7 +27,7 @@
 <meta property="og:url" content="{{ url()->current() }}">
 <meta property="og:image" content="{{ $ogImage }}">
 <meta property="og:locale" content="{{ ['tr' => 'tr_TR', 'en' => 'en_US', 'ar' => 'ar_AR', 'ru' => 'ru_RU'][$loc] ?? $loc }}">
-<meta name="theme-color" content="#1A1410">
+<meta name="theme-color" content="#070605">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('img/icon-32.png') }}">
 <link rel="apple-touch-icon" href="{{ asset('img/icon-180.png') }}">
 <link rel="preload" href="{{ asset('fonts/jost-400-latin.woff2') }}" as="font" type="font/woff2" crossorigin>

@@ -14,8 +14,8 @@
       <p class="contact-address">{!! nl2br(e(setting('contact.address', "Topçular, Aspendos Blv. No:157\n07300 Muratpaşa / Antalya"))) !!}</p>
       <p class="muted">{{ tsetting('contact.hours', __('Pzt–Cuma 09:00–17:00')) }}</p>
       <div class="actions">
-        <a class="btn btn-ink" href="{{ wa_link() }}" target="_blank" rel="noopener">{{ __('WhatsApp ile yazın') }}</a>
-        <a class="btn btn-line" href="{{ setting('contact.maps_url', 'https://www.google.com/maps/search/?api=1&query='.rawurlencode('Topçular, Aspendos Blv. No:157, 07300 Muratpaşa/Antalya')) }}" target="_blank" rel="noopener">{{ __('Yol tarifi al') }}</a>
+        <a class="btn btn-gold" href="{{ wa_link() }}" target="_blank" rel="noopener">{{ __('WhatsApp ile yazın') }}</a>
+        <a class="btn btn-gold-line" href="{{ setting('contact.maps_url', 'https://www.google.com/maps/search/?api=1&query='.rawurlencode('Topçular, Aspendos Blv. No:157, 07300 Muratpaşa/Antalya')) }}" target="_blank" rel="noopener">{{ __('Yol tarifi al') }}</a>
       </div>
     </div>
     <div class="partner dark contact-store">

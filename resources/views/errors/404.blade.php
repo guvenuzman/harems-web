@@ -6,7 +6,7 @@
 
 @section('content')
 <section class="sec"><div class="wrap actions">
-  <a class="btn btn-ink" href="{{ lroute('home') }}">{{ __('Ana sayfaya dön') }}</a>
-  <a class="btn btn-line" href="{{ lroute('contact') }}">{{ __('İletişim') }}</a>
+  <a class="btn btn-gold" href="{{ lroute('home') }}">{{ __('Ana sayfaya dön') }}</a>
+  <a class="btn btn-gold-line" href="{{ lroute('contact') }}">{{ __('İletişim') }}</a>
 </div></section>
 @endsection
