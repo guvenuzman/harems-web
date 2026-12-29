@@ -87,13 +87,35 @@ class HaremsSiteTest extends TestCase
         $this->assertSame(1, Product::count());
 
         // Kategori süzgeci mağaza grubuna göre çalışır; kart tam ürün adresine gider.
-        $this->get('/')->assertSee('Sabun')->assertSee('https://store.test/urunlerimiz/sabun/', false)->assertDontSee('Nar Sabunu 100 g')->assertDontSee('Öne çıkanlar');
+        $this->get('/')->assertSee('Ürün Kategorilerimiz')->assertSee('Sabunlar')->assertSee('Katı Sabunlar - Süngerli Sabunlar')->assertSee('https://store.test/urunlerimiz/sabun/', false)->assertDontSee('Nar Sabunu 100 g')->assertDontSee('Öne çıkanlar')->assertDontSee('Mağazadaki kategoriler');
+        $this->get('/en')->assertSee('Our Product Categories')->assertSee('Soaps')->assertSee('Bar soaps - sponge soaps');
         $this->get('/urunler')->assertSee('Nar Sabunu 100 g')->assertSee('₺ 199,00')->assertSee('https://store.test/urun/urun-11/', false);
         $this->get('/urunler/sabun')->assertSee('Nar Sabunu 100 g')->assertSee('https://store.test/urunlerimiz/sabun/', false);
         $this->get('/urunler/serum')->assertDontSee('Nar Sabunu');
         $this->get('/urunler/sabunlar')->assertNotFound();
         $this->get('/en/products')->assertSee('Pomegranate Soap');
         $this->get('/urunler')->assertDontSee('utm_source', false);
+    }
+
+    public function test_home_hides_configured_category_tile_but_products_page_keeps_it(): void
+    {
+        Http::fake(function ($request) {
+            if (str_contains($request->url(), '/products/categories')) {
+                return Http::response([
+                    ['id' => 39, 'name' => 'Saç Bakım', 'slug' => 'sac-bakim', 'parent' => 0, 'count' => 1, 'permalink' => 'https://store.test/urunlerimiz/sac-bakim/', 'image' => null],
+                    ['id' => 42, 'name' => 'Sakal Bıyık Bakım', 'slug' => 'sakal-biyik-bakim', 'parent' => 0, 'count' => 1, 'permalink' => 'https://store.test/urunlerimiz/sakal-biyik-bakim/', 'image' => null],
+                ]);
+            }
+            $hair = $this->wooProduct(31, 'Saç Serumu', 'sac-bakim');
+            $beard = $this->wooProduct(32, 'Sakal Serumu', 'sakal-biyik-bakim');
+
+            return Http::response([$hair, $beard], 200, ['X-WP-TotalPages' => '1']);
+        });
+
+        $this->artisan('store:sync')->assertSuccessful();
+        $this->get('/')->assertSee('Saç Bakım Ürünleri')->assertSee('Şampuanlar - Saç Serumları &amp; Yağları', false)->assertSee('https://store.test/urunlerimiz/sac-bakim/', false)->assertDontSee('Sakal Bıyık Bakım')->assertDontSee('1 ürün');
+        $this->get('/urunler')->assertSee('Sakal Bıyık Bakım')->assertSee('Sakal Serumu');
+        $this->get('/en')->assertSee('Hair Care Products')->assertSee('Shampoos - hair serums &amp; oils', false)->assertDontSee('Sakal Bıyık Bakım');
     }
 
     public function test_excluded_store_category_and_its_products_stay_off_the_site(): void

@@ -76,7 +76,7 @@
 @if ($storeCategories->count())
 <section class="sec cream-sec">
   <div class="wrap">
-    <div class="head reveal"><p class="eyebrow c">{{ __('Ürün grupları') }}</p><img class="ornament" src="{{ asset('img/ornament-divider.svg') }}" alt="" width="220" height="22"><h2 class="h2 s">{{ __('Mağazadaki kategoriler') }}</h2></div>
+    <div class="head reveal"><p class="eyebrow c">{{ __('Ürün grupları') }}</p><img class="ornament" src="{{ asset('img/ornament-divider.svg') }}" alt="" width="220" height="22"><h2 class="h2 s">{{ __('Ürün Kategorilerimiz') }}</h2></div>
     @include('sections.store-categories')
   </div>
 </section>

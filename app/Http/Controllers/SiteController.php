@@ -21,7 +21,7 @@ class SiteController extends Controller
     {
         return view('site.home', [
             'collections' => ProductGroup::visible()->get(),
-            'storeCategories' => StoreCategory::roots()->get(),
+            'storeCategories' => StoreCategory::roots()->get()->filter->showOnHome()->values(),
             'channels' => SalesChannel::visible()->get(),
             'countries' => Country::visible()->get(),
             'brandPage' => Page::bySlug('markamiz'),

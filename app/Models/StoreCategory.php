@@ -75,4 +75,31 @@ class StoreCategory extends Model
     {
         return static::listed()->where('parent_woo_id', $this->woo_id)->get();
     }
+
+    public function showOnHome(): bool
+    {
+        return (bool) config('site.home_category_tiles.'.$this->slug.'.home', true);
+    }
+
+    public function homeLabel(): string
+    {
+        return $this->homeText('label') ?: $this->name;
+    }
+
+    public function homeSubtitle(): ?string
+    {
+        return $this->homeText('subtitle');
+    }
+
+    protected function homeText(string $field): ?string
+    {
+        $values = config('site.home_category_tiles.'.$this->slug.'.'.$field, []);
+        if (! is_array($values)) {
+            return null;
+        }
+        $locale = app()->getLocale();
+        $value = $values[$locale] ?? $values[config('site.default_locale')] ?? null;
+
+        return filled($value) ? (string) $value : null;
+    }
 }
