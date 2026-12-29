@@ -23,9 +23,11 @@
       </nav>
       @endif
     @else
-      <p class="lead center">{{ __('Bu koleksiyondaki ürünleri online mağazamızda görebilirsiniz.') }}</p>
+      <div class="empty-state">
+        <p class="lead">{{ __('Bu koleksiyondaki ürünleri online mağazamızda görebilirsiniz.') }}</p>
+      </div>
     @endif
-    <p class="center" style="margin-top:56px"><a class="btn btn-ink" href="{{ config('site.store_url') }}" target="_blank" rel="noopener">{{ __(':store\'a git', ['store' => parse_url(config('site.store_url'), PHP_URL_HOST)]) }} ↗</a></p>
+    <p class="center store-cta"><a class="btn btn-ink" href="{{ config('site.store_url') }}" target="_blank" rel="noopener">{{ __(':store\'a git', ['store' => parse_url(config('site.store_url'), PHP_URL_HOST)]) }} ↗</a></p>
   </div>
 </section>
 @endsection

@@ -1,10 +1,35 @@
-/* Harot Kozmetik: menü, belge büyütme, video duraklatma, form odaklama. */
+/* Harem's: menü, yapışkan başlık, belge büyütme, video, form odaklama. */
 (function () {
-  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('main-nav');
-  if (btn && nav) btn.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
+  var header = document.getElementById('site-header');
+  var btn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('main-nav');
+  var label = btn && btn.querySelector('.menu-btn-label');
+
+  function setMenu(open) {
+    if (!btn || !nav) return;
+    nav.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
+    btn.setAttribute('aria-label', open ? (btn.dataset.menuClose || 'Menüyü kapat') : (btn.dataset.menuOpen || 'Menü'));
+    document.body.style.overflow = open && window.matchMedia('(max-width: 960px)').matches ? 'hidden' : '';
+  }
+
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      setMenu(!nav.classList.contains('open'));
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setMenu(false);
+    });
+  }
+
+  if (header) {
+    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
 
   var box = document.getElementById('lightbox');
   if (box && box.showModal) {
@@ -24,13 +49,12 @@
     var v = document.getElementById(b.getAttribute('data-video-toggle'));
     if (!v) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function label() { b.textContent = v.paused ? b.dataset.play : b.dataset.pause; }
-    // Masaüstünde kendiliğinden oynar; mobilde, veri tasarrufunda ve hareket azaltmada düğmeyle.
+    function labelVideo() { b.textContent = v.paused ? b.dataset.play : b.dataset.pause; }
     var save = navigator.connection && navigator.connection.saveData;
     if (v.hasAttribute('data-autoplay') && !reduce && !save && window.matchMedia('(min-width: 961px)').matches) {
       v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {});
     }
-    v.addEventListener('play', label); v.addEventListener('pause', label); label();
+    v.addEventListener('play', labelVideo); v.addEventListener('pause', labelVideo); labelVideo();
     b.addEventListener('click', function () { v.paused ? v.play() : v.pause(); });
   });
 

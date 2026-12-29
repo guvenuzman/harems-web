@@ -1,10 +1,13 @@
 @php($legal = \App\Models\Page::where('is_active', true)->whereNotIn('slug', \App\Http\Controllers\SiteController::FIXED_PAGES)->orderBy('sort')->get())
 <footer class="footer">
   <div class="wrap">
+    <div class="footer-brand">
+      <img class="logo-gold" src="{{ asset('img/harems-logo-gold.png') }}" alt="Harem's Ottoman" width="148" height="36">
+      <p class="footer-tag">{{ __('Bitkisel özlerle doğal bakım') }}</p>
+    </div>
     <div class="cols">
       <div>
-        <img class="logo-gold" src="{{ asset('img/harems-logo-gold.png') }}" alt="Harem's Ottoman" width="124" height="30">
-        <p style="margin:14px 0 0">{!! nl2br(e(setting('contact.address', "Topçular, Aspendos Blv. No:157\n07300 Muratpaşa / Antalya"))) !!}</p>
+        <p class="footer-address">{!! nl2br(e(setting('contact.address', "Topçular, Aspendos Blv. No:157\n07300 Muratpaşa / Antalya"))) !!}</p>
         @if ($social = array_filter((array) setting('social', [])))
         <div class="social">
           @foreach ($social as $net => $url)
@@ -35,7 +38,7 @@
         <ul>
           <li><a href="mailto:{{ setting('contact.email', 'info@haremskozmetik.com') }}">{{ setting('contact.email', 'info@haremskozmetik.com') }}</a></li>
           <li><a href="{{ wa_link() }}" target="_blank" rel="noopener">WhatsApp +{{ preg_replace('/^(\d{2})(\d{3})(\d{3})(\d{2})(\d{2})$/', '$1 $2 $3 $4 $5', setting('contact.whatsapp', '905548829717')) }}</a></li>
-          <li><a href="{{ config('site.store_url') }}" target="_blank" rel="noopener" style="color:var(--gold-2)">{{ parse_url(config('site.store_url'), PHP_URL_HOST) }} ↗</a></li>
+          <li><a class="footer-store" href="{{ config('site.store_url') }}" target="_blank" rel="noopener">{{ parse_url(config('site.store_url'), PHP_URL_HOST) }} ↗</a></li>
         </ul>
       </div>
     </div>

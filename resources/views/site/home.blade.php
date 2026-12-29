@@ -1,11 +1,16 @@
 @extends('layouts.site')
 
+@php
+    $stats = collect(setting('stats.items', []))->filter(fn ($item) => filled($item['value'] ?? null));
+    $about = tsetting('home.about') ?: ($brandPage?->t('excerpt') ?: __('Harem\'s ürünleri, kardeş firmamız Harot Kozmetik\'in GMP belgeli tesisinde üretilir. Toros dağlarının bitkilerini hamam geleneğiyle ve bugünün cilt bakımı bilgisiyle buluşturuyoruz.'));
+@endphp
+
 @section('hero')
 @include('partials.header')
 <section class="hero">
   <div class="pat pat-star" aria-hidden="true"></div>
   <div class="wrap g-hero grid">
-    <div>
+    <div class="hero-copy">
       <p class="eyebrow"><span class="bar"></span>{{ tsetting('home.eyebrow', __('Bitkisel özlerle doğal bakım')) }}</p>
       <h1 class="h1 s">{{ tsetting('home.title', __('Sultanların güzelliğini, Torosların doğallığı ile keşfedin.')) }}</h1>
       <p class="lead">{{ tsetting('home.lead', __('Zeytinyağlı sabunlardan cilt serumlarına, kendi tesisimizde 1995\'ten beri ürettiğimiz bakım ürünleri.')) }}</p>
@@ -20,10 +25,44 @@
     </div>
   </div>
 </section>
-<div class="gold-line"></div>
 @endsection
 
 @section('content')
+@if ($stats->count())
+<section class="trust" aria-label="{{ __('Rakamlar') }}">
+  <div class="wrap trust-grid">
+    @foreach ($stats as $item)
+      @php($label = $item['label'][app()->getLocale()] ?? $item['label'][config('site.default_locale')] ?? '')
+      <div class="trust-item">
+        <span class="s trust-value">{{ $item['value'] }}</span>
+        @if ($label)<span class="trust-label">{{ $label }}</span>@endif
+      </div>
+    @endforeach
+  </div>
+</section>
+@else
+<section class="trust" aria-label="{{ __('Marka özeti') }}">
+  <div class="wrap trust-grid">
+    <div class="trust-item">
+      <span class="s trust-value">1995</span>
+      <span class="trust-label">{{ __('1995\'ten beri üretim') }}</span>
+    </div>
+    <div class="trust-item">
+      <span class="s trust-value">GMP</span>
+      <span class="trust-label">{{ __('GMP belgeli tesis') }}</span>
+    </div>
+    <div class="trust-item">
+      <span class="s trust-value">{{ $countries->count() }}</span>
+      <span class="trust-label">{{ __('Dünyada Harems') }}</span>
+    </div>
+    <div class="trust-item">
+      <span class="s trust-value">{{ $collections->count() ?: '—' }}</span>
+      <span class="trust-label">{{ __('Koleksiyonlar') }}</span>
+    </div>
+  </div>
+</section>
+@endif
+
 @if ($collections->count())
 <section class="sec">
   <div class="wrap">
@@ -37,7 +76,10 @@
 <section class="sec-tight">
   <div class="wrap">
     <div class="head-row">
-      <h2 class="h2 s">{{ __('Öne çıkanlar') }}</h2>
+      <div>
+        <p class="eyebrow">{{ __('Ürünler') }}</p>
+        <h2 class="h2 s">{{ __('Öne çıkanlar') }}</h2>
+      </div>
       <a class="link" href="{{ config('site.store_url') }}" target="_blank" rel="noopener">{{ __(':store\'da tümünü gör', ['store' => parse_url(config('site.store_url'), PHP_URL_HOST)]) }} ↗</a>
     </div>
     <div class="grid products">
@@ -47,16 +89,16 @@
 </section>
 @endif
 
-<section class="sec dark rel" style="overflow:hidden">
+<section class="sec dark rel story-sec">
   <div class="pat pat-grid" aria-hidden="true"></div>
   <div class="wrap grid g-story rel">
     <div class="story-img"><div class="arch"><img src="{{ asset('img/hikaye.webp') }}" alt="{{ __('Harem\'s yüz ve dekolte bakım kremleri') }}" loading="lazy" width="440" height="586"></div></div>
     <div>
       <p class="eyebrow">{{ __('Markamız') }}</p>
-      <h2 class="h2 s" style="margin-bottom:24px">{{ __('Kendi tesisimizde, kendi formülümüzle') }}</h2>
-      <p class="muted" style="margin:0 0 16px;max-width:520px">{{ $brandPage?->t('excerpt') ?: __('Harem\'s ürünleri, kardeş firmamız Harot Kozmetik\'in GMP belgeli tesisinde üretilir. Toros dağlarının bitkilerini hamam geleneğiyle ve bugünün cilt bakımı bilgisiyle buluşturuyoruz.') }}</p>
-      <p class="s quote" style="margin-top:32px">“{{ __('Sultanların güzelliğini, Torosların doğallığı ile keşfedin.') }}”</p>
-      <a class="link" style="color:var(--gold-2)" href="{{ lroute('brand') }}">{{ __('Hikayemizi okuyun') }} →</a>
+      <h2 class="h2 s">{{ __('Kendi tesisimizde, kendi formülümüzle') }}</h2>
+      <p class="muted story-copy">{{ $about }}</p>
+      <p class="s quote">“{{ __('Sultanların güzelliğini, Torosların doğallığı ile keşfedin.') }}”</p>
+      <a class="link link-gold" href="{{ lroute('brand') }}">{{ __('Hikayemizi okuyun') }} →</a>
     </div>
   </div>
 </section>
@@ -70,23 +112,23 @@
 </section>
 @endif
 
-<section class="sec bg-sand rel" style="overflow:hidden">
+<section class="sec bg-sand rel world-sec">
   <div class="pat pat-star rev" aria-hidden="true"></div>
   <div class="wrap grid g-world rel">
     <div>
       <p class="eyebrow">{{ __('Dünyada Harems') }}</p>
-      <h2 class="h2 s" style="margin-bottom:20px">{{ __(':count ülkede raflarda', ['count' => $countries->count()]) }}</h2>
+      <h2 class="h2 s">{{ __(':count ülkede raflarda', ['count' => $countries->count()]) }}</h2>
       <ul class="country-list">@foreach ($countries as $c)<li>{{ $c->t('name') }}</li>@endforeach</ul>
-      <p style="margin:24px 0 0"><a class="link" href="{{ lroute('distributor') }}">{{ __('Ülkenizde distribütörümüz olun') }} →</a></p>
+      <p class="world-cta"><a class="link" href="{{ lroute('distributor') }}">{{ __('Ülkenizde distribütörümüz olun') }} →</a></p>
     </div>
     @include('sections.export-map')
   </div>
 </section>
 
-<section class="sec dark rel" id="bayilik" style="overflow:hidden">
-  <div class="pat pat-grid" aria-hidden="true" style="opacity:.12"></div>
+<section class="sec dark rel partner-sec" id="bayilik">
+  <div class="pat pat-grid" aria-hidden="true"></div>
   <div class="wrap rel">
-    <div class="head"><p class="eyebrow c">{{ __('İş ortaklığı') }}</p><h2 class="s" style="font-size:clamp(38px,5vw,56px);line-height:1.1;max-width:760px;margin:0 auto">{{ __('Harem\'s\'i kendi bölgenize taşıyın') }}</h2></div>
+    <div class="head"><p class="eyebrow c">{{ __('İş ortaklığı') }}</p><h2 class="h2 s partner-title">{{ __('Harem\'s\'i kendi bölgenize taşıyın') }}</h2></div>
     @include('sections.partners')
   </div>
 </section>

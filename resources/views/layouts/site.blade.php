@@ -55,7 +55,7 @@
 @yield('content')
 </main>
 @include('partials.footer')
-<a class="wa" href="{{ wa_link(__('Merhaba, Harem\'s ürünleri hakkında bilgi almak istiyorum.')) }}" target="_blank" rel="noopener" aria-label="{{ __('WhatsApp ile yazın') }}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.2-1.7-1-1 .7c-1-.4-1.8-1.2-2.2-2.2l.7-1-1-1.7z" fill="#FFFFFF" stroke="none"/></svg></a>
+<a class="wa" href="{{ wa_link(__('Merhaba, Harem\'s ürünleri hakkında bilgi almak istiyorum.')) }}" target="_blank" rel="noopener" aria-label="{{ __('WhatsApp ile yazın') }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F7F1E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.2-1.7-1-1 .7c-1-.4-1.8-1.2-2.2-2.2l.7-1-1-1.7z" fill="#F7F1E6" stroke="none"/></svg></a>
 <dialog class="lightbox" id="lightbox" aria-label="{{ __('Belge görseli') }}"><button class="close" type="button" aria-label="{{ __('Kapat') }}">×</button><img alt=""></dialog>
 <script src="{{ asset('js/site.js') }}?v={{ filemtime(public_path('js/site.js')) }}" defer></script>
 </body>

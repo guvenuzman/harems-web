@@ -1,6 +1,10 @@
 <article class="product">
   <div class="frame"><div class="ph">
-    @if ($p->image)<img src="{{ $p->image }}" alt="{{ $p->t('name') }}" loading="lazy" width="400" height="500" referrerpolicy="no-referrer">@endif
+    @if ($p->image)
+      <img src="{{ $p->image }}" alt="{{ $p->t('name') }}" loading="lazy" width="400" height="500" referrerpolicy="no-referrer">
+    @else
+      <span class="ph-empty" aria-hidden="true"></span>
+    @endif
   </div></div>
   @if ($p->categoryName())<p class="cat">{{ $p->categoryName() }}</p>@endif
   <h3 class="s">{{ $p->t('name') }}</h3>

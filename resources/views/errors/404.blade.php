@@ -5,8 +5,8 @@
 @endsection
 
 @section('content')
-<section class="sec"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:14px">
-  <a class="btn btn-primary" href="{{ lroute('home') }}">{{ __('Ana sayfaya dön') }}</a>
-  <a class="btn btn-ghost" href="{{ lroute('contact') }}">{{ __('İletişim') }}</a>
+<section class="sec"><div class="wrap actions">
+  <a class="btn btn-ink" href="{{ lroute('home') }}">{{ __('Ana sayfaya dön') }}</a>
+  <a class="btn btn-line" href="{{ lroute('contact') }}">{{ __('İletişim') }}</a>
 </div></section>
 @endsection
