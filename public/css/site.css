@@ -50,6 +50,8 @@ h1,h2,h3{margin:0}
 .prose h2,.prose h3{font-family:var(--f-display);font-weight:600;margin:36px 0 12px;color:var(--gold-2)}
 .prose h2{font-size:36px;line-height:42px}.prose h3{font-size:28px;line-height:34px}
 .prose img{margin:24px 0}
+.legal-note{margin:0 0 14px;font-size:14px;line-height:1.5;color:var(--on-dark-muted)}
+.legal-note a{margin-inline-start:8px}
 
 /* Yerleşim */
 .wrap{max-width:var(--wrap);margin:0 auto;padding-inline:24px;width:100%}

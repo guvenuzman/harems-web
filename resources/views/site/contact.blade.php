@@ -13,6 +13,10 @@
       @include('sections.contact-lines')
       <p class="contact-address">{!! nl2br(e(setting('contact.address', "Topçular, Aspendos Blv. No:157\n07300 Muratpaşa / Antalya"))) !!}</p>
       <p class="muted">{{ tsetting('contact.hours', __('Pzt–Cuma 09:00–17:00')) }}</p>
+      <p class="legal-note">{{ __('E-posta veya WhatsApp ile yazdığınızda iletinizdeki bilgiler sorunuzu yanıtlamak için işlenir.') }}
+        @if (\App\Models\Page::bySlug('kvkk'))<a href="{{ lroute('page', 'kvkk') }}">{{ __('KVKK Aydınlatma Metni') }}</a>@endif
+        @if (\App\Models\Page::bySlug('cerez-politikasi'))<a href="{{ lroute('page', 'cerez-politikasi') }}">{{ __('Çerez Politikası') }}</a>@endif
+      </p>
       <div class="actions">
         <a class="btn btn-gold" href="{{ wa_link() }}" target="_blank" rel="noopener">{{ __('WhatsApp ile yazın') }}</a>
         <a class="btn btn-gold-line" href="{{ setting('contact.maps_url', 'https://www.google.com/maps/search/?api=1&query='.rawurlencode('Topçular, Aspendos Blv. No:157, 07300 Muratpaşa/Antalya')) }}" target="_blank" rel="noopener">{{ __('Yol tarifi al') }}</a>

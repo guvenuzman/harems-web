@@ -171,16 +171,14 @@ class ContentSeeder extends Seeder
         Page::firstOrCreate(['slug' => 'bayilik'], ['title' => ['tr' => 'Harem\'s bayisi olun', 'en' => 'Become a Harem\'s dealer'], 'sort' => 1]);
         Page::firstOrCreate(['slug' => 'distributorluk'], ['title' => ['tr' => 'Harem\'s distribütörü olun', 'en' => 'Become a Harem\'s distributor'], 'sort' => 2]);
 
-        // Hukuki metinler taslak olarak, yayında değil: hukuk kontrolünden sonra panelden yayına alınmalı.
-        Page::firstOrCreate(['slug' => 'kvkk'], [
-            'title' => ['tr' => 'KVKK Aydınlatma Metni', 'en' => 'Privacy Notice'],
-            'body' => ['tr' => '<p>[Taslak: Bu metin hukuk danışmanınız tarafından hazırlanıp buraya eklenmelidir.]</p>', 'en' => '<p>[Draft: to be provided by your legal adviser.]</p>'],
-            'is_active' => false, 'sort' => 10,
-        ]);
-        Page::firstOrCreate(['slug' => 'cerez-politikasi'], [
-            'title' => ['tr' => 'Çerez Politikası', 'en' => 'Cookie Policy'],
-            'body' => ['tr' => '<p>Bu site yalnızca çalışması için zorunlu oturum ve güvenlik çerezlerini kullanır. Reklam ya da takip çerezi kullanılmaz.</p>', 'en' => '<p>This site only uses session and security cookies that are strictly necessary for it to work. No advertising or tracking cookies are used.</p>'],
-            'sort' => 11,
-        ]);
+        // Hukuki metinler. Var olan kayıtlar migration ile güncellenir; panel düzenlemesi ezilmez.
+        foreach (require database_path('content/legal-pages.php') as $slug => $page) {
+            Page::firstOrCreate(['slug' => $slug], [
+                'title' => $page['title'],
+                'body' => $page['body'],
+                'is_active' => true,
+                'sort' => $page['sort'],
+            ]);
+        }
     }
 }
