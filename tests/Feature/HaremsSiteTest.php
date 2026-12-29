@@ -61,8 +61,12 @@ class HaremsSiteTest extends TestCase
         }
         $this->get('/')->assertSee('Sultanların güzelliğini, Torosların doğallığı ile keşfedin.')
             ->assertSee('data-hero-slider', false)
-            ->assertSee('/img/hero/slide-1.webp', false)
-            ->assertSee('https://www.haremsstore.com/haremsstore-magazasi/', false)
+            ->assertSee('banner-1.webp', false)
+            ->assertSee('Zeytinyağı Koleksiyonu')
+            ->assertSee('Pure Care şampuanlar')
+            ->assertSee('https://www.haremsstore.com/urunlerimiz/sac-bakim/sampuan/', false)
+            ->assertSee('fetchpriority="high"', false)
+            ->assertDontSee('hero-frame', false)
             ->assertDontSee('wp-content/uploads/2026/10/sungerli-sabunlar.png', false);
         $this->get('/ar')->assertSee('data-hero-slider', false)->assertSee('الشريحة التالية');
         $this->get('/ru')->assertSee('lang="ru"', false)->assertSee('Продукция')->assertSee('>TR<', false)->assertSee('>EN<', false)->assertSee('>RU<', false)->assertSee('>AR<', false);
@@ -221,8 +225,14 @@ class HaremsSiteTest extends TestCase
     {
         Mail::fake();
         $this->from('/bayilik')->post('/bayilik', ['company' => 'X'])->assertSessionHasErrors(['tax_no', 'store_type', 'kvkk']);
+        $this->from('/ru/dealership')->followingRedirects()->post('/ru/dealership', ['company' => 'X'])
+            ->assertSee('Поле Налоговая инспекция обязательно.', false)
+            ->assertDontSee('alanı zorunludur', false);
+        $this->from('/ar/dealership')->followingRedirects()->post('/ar/dealership', ['company' => 'X'])
+            ->assertSee('حقل مكتب الضرائب مطلوب.', false)
+            ->assertDontSee('alanı zorunludur', false);
         $this->from('/bayilik')->post('/bayilik', [
-            'company' => 'Şifa Eczanesi', 'tax_office' => 'Muratpaşa', 'tax_no' => '1234567890', 'name' => 'Ali Veli',
+            'company' => 'Şifa Eczanesi', 'tax_office' => 'Muratpaşa', 'tax_no' => '123 456 7890', 'name' => 'Ali Veli',
             'phone' => '05550000000', 'email' => 'ali@example.com', 'city' => 'İzmir', 'store_type' => 'pharmacy', 'kvkk' => '1',
         ])->assertRedirect();
         $s = Submission::sole();

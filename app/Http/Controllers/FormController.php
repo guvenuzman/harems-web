@@ -22,6 +22,8 @@ class FormController extends Controller
             return back()->with('form_sent', true);
         }
 
+        $request->merge(['tax_no' => preg_replace('/\D+/', '', (string) $request->input('tax_no'))]);
+
         $v = $request->validate([
             'company' => ['required', 'string', 'max:160'],
             'tax_office' => ['required', 'string', 'max:80'],
