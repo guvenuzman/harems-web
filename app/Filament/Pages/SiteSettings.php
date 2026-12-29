@@ -94,7 +94,15 @@ class SiteSettings extends Page
                     ], 'Form metinleri'),
                 ]),
                 Tab::make('Ana sayfa')->icon(Heroicon::OutlinedHome)->schema([
-                    FileUpload::make('home.hero_image')->label('Hero görseli (isteğe bağlı)')->disk('uploads')->directory('home')->image()->maxSize(4096),
+                    FileUpload::make('home.hero_image')->label('Tek hero görseli (slayt yoksa)')->disk('uploads')->directory('home')->image()->maxSize(4096)
+                        ->helperText('Slayt eklenirse bu görsel kullanılmaz. Hiçbiri yoksa mağazadan alınan 4 slayt gösterilir.'),
+                    Repeater::make('home.hero_slides')->label('Hero slaytları')->maxItems(6)->reorderable()->collapsible()
+                        ->helperText('Boş bırakılırsa haremsstore.com ana sayfasındaki slaytlar kullanılır.')
+                        ->schema([
+                            FileUpload::make('image')->label('Görsel')->disk('uploads')->directory('home')->image()->required()->maxSize(4096),
+                            TextInput::make('url')->label('Bağlantı')->url()->placeholder('https://www.haremsstore.com/'),
+                            TextInput::make('alt')->label('Görsel açıklaması')->maxLength(140),
+                        ]),
                     Translatable::tabs(fn (string $l) => [
                         TextInput::make("home.eyebrow.$l")->label('Üst etiket'),
                         Textarea::make("home.title.$l")->label('Ana başlık')->rows(2),
