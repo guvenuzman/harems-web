@@ -74,8 +74,12 @@ class SiteSettings extends Page
                 ]),
                 Tab::make('Sosyal medya')->icon(Heroicon::OutlinedShare)->schema([
                     Section::make()->columns(2)->schema([
-                        TextInput::make('social.instagram')->label('Instagram')->url(),
-                        TextInput::make('social.facebook')->label('Facebook')->url(),
+                        TextInput::make('social.instagram')->label('Instagram')->url()
+                            ->placeholder('https://www.instagram.com/haremskozmetik/')
+                            ->helperText('Boş bırakılırsa bağlantı sitede gösterilmez. Kayıt yoksa varsayılan adres kullanılır.'),
+                        TextInput::make('social.facebook')->label('Facebook')->url()
+                            ->placeholder('https://www.facebook.com/harotkozmetik')
+                            ->helperText('Harot Kozmetik ile aynı Facebook sayfası.'),
                         TextInput::make('social.youtube')->label('YouTube')->url(),
                         TextInput::make('social.linkedin')->label('LinkedIn')->url(),
                         TextInput::make('social.tiktok')->label('TikTok')->url(),

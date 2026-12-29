@@ -11,7 +11,9 @@
       @foreach (['products' => __('Ürünler'), 'brand' => __('Markamız'), 'stores' => __('Nereden alınır'), 'world' => __('Dünyada Harems'), 'dealer' => __('Bayilik'), 'contact' => __('İletişim')] as $name => $label)
         <a href="{{ lroute($name) }}" @if (str_ends_with($r, '.'.$name) || ($name === 'dealer' && str_ends_with($r, '.distributor'))) aria-current="page" @endif>{{ $label }}</a>
       @endforeach
+      @include('partials.social', ['class' => 'social-nav'])
     </nav>
+    @include('partials.social', ['class' => 'social-header'])
     @if (count($alts) > 1)
     <nav class="langs" aria-label="{{ __('Dil seçimi') }}">
       @foreach ($alts as $code => $href)

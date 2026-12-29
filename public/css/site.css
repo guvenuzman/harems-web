@@ -317,7 +317,11 @@ dialog.lightbox .close{position:absolute;top:8px;inset-inline-end:8px;width:44px
 .footer .bottom::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--gold);opacity:.55}
 .footer .bottom a{color:var(--on-dark-muted)}
 .social{display:flex;gap:10px;margin-top:16px}
-.social a{display:inline-flex;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center;color:var(--gold-2)}
+.social a{display:inline-flex;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center;color:var(--gold-2);text-decoration:none}
+.social a:hover{color:var(--gold-3);border-color:var(--gold-500)}
+.social-header{margin:0;margin-inline-start:4px}
+.social-header a{width:36px;height:36px}
+.social-nav{display:none}
 .wa{position:fixed;inset-inline-end:20px;bottom:20px;z-index:50;width:56px;height:56px;border-radius:50%;background:#120F0C;border:1px solid var(--gold-500);display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(212,164,58,.28)}
 .wa:hover{box-shadow:0 0 26px rgba(246,226,160,.4)}
 
@@ -362,6 +366,8 @@ dialog.lightbox .close{position:absolute;top:8px;inset-inline-end:8px;width:44px
   .nav.open{display:flex}
   .nav a{padding-block:14px;border-bottom:1px solid var(--line)}
   .nav a:last-child{border-bottom:0}
+  .social-header{display:none}
+  .social-nav{display:flex;margin:12px 8px 4px}
   .langs{order:2;margin-inline-start:auto}
   .story-img{max-width:320px;margin:0 auto}
   .partner,.form,.contact-card{padding:28px 22px}

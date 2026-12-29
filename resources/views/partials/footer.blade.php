@@ -8,13 +8,7 @@
     <div class="cols">
       <div>
         <p class="footer-address">{!! nl2br(e(setting('contact.address', "Topçular, Aspendos Blv. No:157\n07300 Muratpaşa / Antalya"))) !!}</p>
-        @if ($social = array_filter((array) setting('social', [])))
-        <div class="social">
-          @foreach ($social as $net => $url)
-            <a href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ ucfirst($net) }}">@include('partials.icon', ['name' => $net])</a>
-          @endforeach
-        </div>
-        @endif
+        @include('partials.social')
       </div>
       <div>
         <div class="t">{{ __('Keşfedin') }}</div>

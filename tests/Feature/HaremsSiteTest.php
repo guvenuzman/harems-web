@@ -72,6 +72,17 @@ class HaremsSiteTest extends TestCase
         $this->get('/ru')->assertSee('lang="ru"', false)->assertSee('Продукция')->assertSee('>TR<', false)->assertSee('>EN<', false)->assertSee('>RU<', false)->assertSee('>AR<', false);
         $this->get('/ar')->assertSee('lang="ar"', false)->assertSee('dir="rtl"', false)->assertSee('المنتجات')->assertSee('noto-naskh-arabic', false);
         $this->get('/')->assertSee('hreflang="ru"', false)->assertSee('hreflang="ar"', false);
+        foreach (['/', '/en', '/ru', '/ar'] as $url) {
+            $this->get($url)
+                ->assertSee('https://www.instagram.com/haremskozmetik/', false)
+                ->assertSee('https://www.facebook.com/harotkozmetik', false)
+                ->assertSee('aria-label="Instagram"', false)
+                ->assertSee('aria-label="Facebook"', false)
+                ->assertSee('target="_blank"', false)
+                ->assertSee('rel="noopener"', false)
+                ->assertSee('"sameAs":["https://www.instagram.com/haremskozmetik/","https://www.facebook.com/harotkozmetik"]', false);
+        }
+        $this->get('/ar')->assertSee('dir="rtl"', false)->assertSee('social-header', false);
         $this->get('/urunler/yok-boyle')->assertNotFound();
         $this->get('/sitemap.xml')->assertOk()->assertSee('/en/distributorship')->assertSee('/ru/distributorship')->assertSee('/ar/distributorship')->assertSee('/kvkk')->assertSee('/cerez-politikasi');
         $this->get('/kvkk')->assertOk()->assertSee('Harems Kozmetik Pazarlama Ltd. Şti.')->assertSee('Son güncelleme: 29.12.2026')->assertSee('Topçular, Aspendos Blv. No:157')->assertSee('info@haremskozmetik.com')->assertDontSee('[[CONTACT_ADDRESS]]')->assertDontSee('MERSIS');
