@@ -70,6 +70,17 @@ class HaremsSiteTest extends TestCase
         $this->get('/')->assertSee('hreflang="ru"', false)->assertSee('hreflang="ar"', false);
         $this->get('/urunler/yok-boyle')->assertNotFound();
         $this->get('/sitemap.xml')->assertOk()->assertSee('/en/distributorship')->assertSee('/ru/distributorship')->assertSee('/ar/distributorship');
+        $this->get('/nereden-alinir')->assertOk()
+            ->assertSee('Rossmann')
+            ->assertSee('/img/channels/rossmann.svg', false)
+            ->assertSee('https://www.rossmann.com.tr/', false)
+            ->assertSee('https://www.hepsiburada.com/magaza/haremsstore', false)
+            ->assertSee('https://www.trendyol.com/magaza/haremsstore-m-230506', false)
+            ->assertDontSee('Gratis')
+            ->assertDontSee('Eczaneler');
+        $this->get('/')->assertSee('/img/channels/trendyol.svg', false)->assertDontSee('Gratis');
+        $this->get('/en/where-to-buy')->assertSee('In stores and online')->assertSee('Rossmann');
+        $this->get('/ar/where-to-buy')->assertSee('Rossmann')->assertDontSee('Gratis');
     }
 
     public function test_store_sync_imports_products_prices_and_categories_and_keeps_panel_choices(): void

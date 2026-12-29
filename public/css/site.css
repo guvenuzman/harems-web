@@ -69,7 +69,7 @@ h1,h2,h3{margin:0}
 .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .tiles-home{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tiles-home .tile .s,.tiles-home .tile .s+span{overflow-wrap:break-word}
-.channels{grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr));gap:16px}
+.channels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .products{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
 .head{text-align:center;margin-bottom:48px}
 .head .h2{max-width:18ch;margin-inline:auto}
@@ -224,9 +224,15 @@ h1,h2,h3{margin:0}
 .world-cta{margin:24px 0 0}
 
 /* Kanallar */
-.channel{border:1px solid #E0D0B0;background:var(--cream);min-height:104px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink-text);font-weight:500;font-size:16px;padding:18px;text-align:center;transition:border-color .2s,transform .2s,box-shadow .2s}
-a.channel:hover{border-color:var(--gold-500);color:var(--ink-text);transform:translateY(-2px);box-shadow:0 0 16px rgba(212,164,58,.16)}
-.channel img{max-height:44px;width:auto}
+.channel{border:1px solid rgba(212,164,58,.42);background:#100E0B;min-height:104px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--gold-2);font-weight:500;font-size:16px;padding:18px 14px;text-align:center;transition:border-color .2s,transform .2s,box-shadow .2s}
+a.channel:hover{border-color:var(--gold-2);color:var(--gold-3);transform:translateY(-2px);box-shadow:0 0 16px rgba(212,164,58,.22)}
+.channel img{height:36px;width:auto;max-width:100%;object-fit:contain;filter:brightness(0) saturate(100%) invert(82%) sepia(34%) saturate(620%) hue-rotate(2deg) brightness(98%)}
+@media (max-width:1100px){
+  .channels{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .channels{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 
 /* Harita */
 .map-frame{background:#0A0908;border:1px solid var(--gold-500);outline:1px solid rgba(90,69,32,.8);outline-offset:-8px;padding:24px;box-shadow:0 0 24px rgba(212,164,58,.12)}
@@ -358,7 +364,7 @@ dialog.lightbox .close{position:absolute;top:8px;inset-inline-end:8px;width:44px
 }
 @media (max-width:640px){
   .wrap{padding-inline:18px}
-  .tiles,.tiles-home,.products,.channels,.trust-grid,.footer .cols{grid-template-columns:minmax(0,1fr)}
+  .tiles,.tiles-home,.products,.trust-grid,.footer .cols{grid-template-columns:minmax(0,1fr)}
   .trust-item{border-inline-end:0;border-bottom:1px solid var(--line)}
   .trust-item:last-child{border-bottom:0}
   .actions .btn{width:100%}

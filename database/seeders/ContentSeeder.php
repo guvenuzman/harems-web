@@ -80,23 +80,22 @@ class ContentSeeder extends Seeder
         }
     }
 
-    /** Satış kanalları. Bağlantısı bilinmeyenler boş; logo ve bağlantılar panelden eklenir. */
+    /** Satış kanalları. Logo panelden değiştirilebilir. */
     protected function channels(): void
     {
         if (SalesChannel::exists()) {
             return;
         }
         $items = [
-            ['haremsstore.com', config('site.store_url')],
-            ['Trendyol', 'https://www.trendyol.com/magaza/haremsstore-m-230506'],
-            ['Hepsiburada', null],
-            ['N11', null],
-            ['Farmazon', null],
-            ['Gratis', null],
-            ['Eczaneler', null],
+            ['haremsstore.com', config('site.store_url'), 'img/channels/haremsstore.webp'],
+            ['Trendyol', 'https://www.trendyol.com/magaza/haremsstore-m-230506', 'img/channels/trendyol.svg'],
+            ['Hepsiburada', 'https://www.hepsiburada.com/magaza/haremsstore', 'img/channels/hepsiburada.svg'],
+            ['N11', 'https://www.n11.com/', 'img/channels/n11.svg'],
+            ['Farmazon', 'https://www.farmazon.com.tr/', 'img/channels/farmazon.svg'],
+            ['Rossmann', 'https://www.rossmann.com.tr/', 'img/channels/rossmann.svg'],
         ];
-        foreach ($items as $i => [$name, $url]) {
-            SalesChannel::create(['name' => $name, 'url' => $url, 'sort' => $i]);
+        foreach ($items as $i => [$name, $url, $logo]) {
+            SalesChannel::create(['name' => $name, 'url' => $url, 'logo' => $logo, 'sort' => $i]);
         }
     }
 
