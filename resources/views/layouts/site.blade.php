@@ -43,7 +43,7 @@
 <link rel="stylesheet" href="{{ asset('css/fonts.css') }}?v={{ filemtime(public_path('css/fonts.css')) }}">
 <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ filemtime(public_path('css/site.css')) }}">
 <script type="application/ld+json">{!! json_encode([
-    '@context' => 'https://schema.org',
+    '@@context' => 'https://schema.org',
     '@type' => 'Organization',
     'name' => 'Harem\'s Kozmetik',
     'brand' => ['@type' => 'Brand', 'name' => 'Harem\'s Ottoman'],

@@ -64,12 +64,16 @@ return [
         ],
     ],
 
-    // haremsstore.com ana sayfa slaytları. Panelde slayt yoksa bunlar gösterilir.
+    // Ana sayfa kampanya slaytları. Panelde slayt yoksa bunlar gösterilir.
     'hero_slides' => [
-        ['image' => 'img/hero/slide-1.webp', 'image_mobile' => 'img/hero/slide-1-m.webp', 'url' => 'https://www.haremsstore.com/haremsstore-magazasi/', 'alt' => "Harem's ile Doğal Bakım"],
-        ['image' => 'img/hero/slide-2.webp', 'image_mobile' => 'img/hero/slide-2-m.webp', 'url' => 'https://www.haremsstore.com/urunlerimiz/cilt-bakim-urunleri/', 'alt' => 'Cildiniz İçin Yoğun Nemlendirme'],
-        ['image' => 'img/hero/slide-3.webp', 'image_mobile' => 'img/hero/slide-3-m.webp', 'url' => 'https://www.haremsstore.com/urunlerimiz/cilt-bakim-urunleri/gunes-urunleri/', 'alt' => 'Güneş Korumasını Keşfedin'],
-        ['image' => 'img/hero/slide-4.webp', 'image_mobile' => 'img/hero/slide-4-m.webp', 'url' => 'https://www.haremsstore.com/urunlerimiz/cilt-bakim-urunleri/yuz-bakim-kremleri/', 'alt' => 'Kırışıklık Karşıtı Cilt Bakımı'],
+        ['image' => 'img/hero/banner-1.webp', 'image_mobile' => 'img/hero/banner-1-m.webp', 'url' => 'https://www.haremsstore.com/?s=zeytinya%C4%9F%C4%B1&post_type=product', 'alt' => 'Zeytinyağı Koleksiyonu'],
+        ['image' => 'img/hero/banner-2.webp', 'image_mobile' => 'img/hero/banner-2-m.webp', 'image_wide' => 'img/hero/banner-2-2560.webp', 'url' => 'https://www.haremsstore.com/urunlerimiz/cilt-bakim-urunleri/cilt-bakim-yaglari/', 'alt' => 'Pure Care bakım yağları: Eros, Gold, Keratin, Pomegranate'],
+        ['image' => 'img/hero/banner-3.webp', 'image_mobile' => 'img/hero/banner-3-m.webp', 'url' => 'https://www.haremsstore.com/?s=nar&post_type=product', 'alt' => 'Nar Özlü Bakım Koleksiyonu'],
+        ['image' => 'img/hero/banner-4.webp', 'image_mobile' => 'img/hero/banner-4-m.webp', 'url' => 'https://www.haremsstore.com/?s=argan&post_type=product', 'alt' => 'Argan Yağı Koleksiyonu'],
+        ['image' => 'img/hero/banner-5.webp', 'image_mobile' => 'img/hero/banner-5-m.webp', 'url' => 'https://www.haremsstore.com/?s=g%C3%BCl&post_type=product', 'alt' => 'Rose Skin Care Collection'],
+        ['image' => 'img/hero/banner-6.webp', 'image_mobile' => 'img/hero/banner-6-m.webp', 'url' => 'https://www.haremsstore.com/?s=e%C5%9Fek+s%C3%BCt%C3%BC&post_type=product', 'alt' => 'Donkey Milk Skin Care Collection'],
+        ['image' => 'img/hero/banner-7.webp', 'image_mobile' => 'img/hero/banner-7-m.webp', 'url' => 'https://www.haremsstore.com/urunlerimiz/cilt-bakim-urunleri/yuz-bakim-kremleri/', 'alt' => 'Face & Decollete Cream'],
+        ['image' => 'img/hero/banner-8.webp', 'image_mobile' => 'img/hero/banner-8-m.webp', 'url' => 'https://www.haremsstore.com/urunlerimiz/sac-bakim/sampuan/', 'alt' => 'Pure Care şampuanlar'],
     ],
 
     // Yüklenen dosyalar için public/uploads (cPanel'de symlink gerekmez).

@@ -5,82 +5,89 @@
     $about = tsetting('home.about') ?: ($brandPage?->t('excerpt') ?: __('Harem\'s ürünleri, kardeş firmamız Harot Kozmetik\'in GMP belgeli tesisinde üretilir. Toros dağlarının bitkilerini hamam geleneğiyle ve bugünün cilt bakımı bilgisiyle buluşturuyoruz.'));
     $heroUpload = upload_url(setting('home.hero_image'));
     $storeHome = config('site.store_url').'/';
+    $slideUrl = function (?string $path): ?string {
+        if (! filled($path)) {
+            return null;
+        }
+        $path = ltrim($path, '/');
+
+        return str_starts_with($path, 'img/') ? asset($path) : upload_url($path);
+    };
     $adminSlides = collect(setting('home.hero_slides', []))->filter(fn ($slide) => filled($slide['image'] ?? null))->values();
     if ($adminSlides->isNotEmpty()) {
-        $heroSlides = $adminSlides->map(fn ($slide) => [
-            'image' => upload_url($slide['image']),
-            'image_mobile' => upload_url($slide['image']),
-            'url' => filled($slide['url'] ?? null) ? $slide['url'] : $storeHome,
-            'alt' => filled($slide['alt'] ?? null) ? $slide['alt'] : __('Harem\'s doğal sabun koleksiyonu'),
-            'caption' => filled($slide['alt'] ?? null) ? $slide['alt'] : null,
-        ]);
+        $heroSlides = $adminSlides->map(function ($slide) use ($slideUrl, $storeHome) {
+            $image = $slideUrl($slide['image']);
+
+            return [
+                'image' => $image,
+                'image_mobile' => $slideUrl($slide['image_mobile'] ?? null) ?: $image,
+                'image_wide' => $slideUrl($slide['image_wide'] ?? null),
+                'url' => filled($slide['url'] ?? null) ? $slide['url'] : $storeHome,
+                'alt' => filled($slide['alt'] ?? null) ? $slide['alt'] : __('Harem\'s kampanya görseli'),
+            ];
+        });
     } elseif ($heroUpload) {
         $heroSlides = collect([[
             'image' => $heroUpload,
             'image_mobile' => $heroUpload,
+            'image_wide' => null,
             'url' => $storeHome,
-            'alt' => __('Harem\'s doğal sabun koleksiyonu'),
-            'caption' => null,
+            'alt' => __('Harem\'s kampanya görseli'),
         ]]);
     } else {
         $heroSlides = collect(config('site.hero_slides'))->map(fn ($slide) => [
             'image' => asset($slide['image']),
             'image_mobile' => asset($slide['image_mobile']),
+            'image_wide' => filled($slide['image_wide'] ?? null) ? asset($slide['image_wide']) : null,
             'url' => $slide['url'] ?: $storeHome,
             'alt' => $slide['alt'],
-            'caption' => $slide['alt'],
         ]);
     }
 @endphp
 
 @section('hero')
 @include('partials.header')
-<section class="hero hero-cinema">
-  <div class="sparkles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-  <div class="hero-veil" aria-hidden="true"></div>
-  <div class="wrap hero-cinema-in">
-    <div class="hero-copy reveal">
-      <p class="eyebrow"><span class="bar"></span>{{ tsetting('home.eyebrow', __('Bitkisel özlerle doğal bakım')) }}</p>
-      <img class="ornament" src="{{ asset('img/ornament-divider.svg') }}" alt="" width="220" height="22">
-      <h1 class="h1 s gold-shine">{{ tsetting('home.title', __('Sultanların güzelliğini, Torosların doğallığı ile keşfedin.')) }}</h1>
-      <p class="lead">{{ tsetting('home.lead', __('Zeytinyağlı sabunlardan cilt serumlarına, kendi tesisimizde 1995\'ten beri ürettiğimiz bakım ürünleri.')) }}</p>
-      <div class="actions">
-        <a class="btn btn-gold" href="{{ lroute('products') }}">{{ tsetting('home.cta', __('Ürünleri keşfet')) }}</a>
-        <a class="btn btn-gold-line" href="{{ lroute('dealer') }}">{{ __('Bayimiz olun') }}</a>
+<section class="hero hero-campaign">
+  <div class="hero-slider hero-campaign-slider" data-hero-slider tabindex="0" role="region" aria-roledescription="carousel" aria-label="{{ __('Hero slaytları') }}">
+    <div class="hero-campaign-stage">
+      <div class="hero-slides">
+        @foreach ($heroSlides as $i => $slide)
+          <a class="hero-slide @if ($i === 0) is-active @endif" href="{{ $slide['url'] }}" target="_blank" rel="noopener" @if ($i !== 0) tabindex="-1" aria-hidden="true" @endif>
+            <img class="hero-slide-fill" src="{{ $slide['image'] }}" alt="" aria-hidden="true" @if ($i === 0) fetchpriority="high" @else loading="lazy" @endif>
+            <picture>
+              @if ($slide['image_mobile'] !== $slide['image'])
+                <source media="(max-width: 700px)" srcset="{{ $slide['image_mobile'] }}">
+              @endif
+              @if (! empty($slide['image_wide']))
+                <source media="(min-width: 1600px)" srcset="{{ $slide['image_wide'] }}">
+              @endif
+              <img class="hero-slide-art" src="{{ $slide['image'] }}" alt="{{ $slide['alt'] }}" width="1920" height="1080" @if ($i === 0) fetchpriority="high" @else loading="lazy" @endif>
+            </picture>
+            <span class="sr-only">{{ __('yeni sekmede açılır') }}</span>
+          </a>
+        @endforeach
       </div>
-    </div>
-    <div class="hero-stage reveal" data-parallax>
-      <div class="hero-slider" data-hero-slider tabindex="0" role="region" aria-roledescription="carousel" aria-label="{{ __('Hero slaytları') }}">
-        <div class="hero-frame-box">
-          <img class="hero-frame" src="{{ asset('img/gold-frame.svg') }}?v=2" alt="" width="520" height="640">
-          <div class="hero-slides">
+      @if ($heroSlides->count() > 1)
+        <div class="hero-controls">
+          <button class="hero-arrow hero-prev" type="button" aria-label="{{ __('Önceki slayt') }}">‹</button>
+          <div class="hero-dots" role="tablist" aria-label="{{ __('Hero slaytları') }}">
             @foreach ($heroSlides as $i => $slide)
-              <a class="hero-slide @if ($i === 0) is-active @endif" href="{{ $slide['url'] }}" target="_blank" rel="noopener" data-caption="{{ $slide['caption'] }}" @if ($i !== 0) tabindex="-1" aria-hidden="true" @endif>
-                <picture>
-                  <source media="(max-width: 700px)" srcset="{{ $slide['image_mobile'] }}">
-                  <img src="{{ $slide['image'] }}" alt="{{ $slide['alt'] }}" width="1400" height="933" @if ($i === 0) fetchpriority="high" @else loading="lazy" @endif>
-                </picture>
-                <span class="sr-only">{{ __('yeni sekmede açılır') }}</span>
-              </a>
+              <button class="hero-dot @if ($i === 0) is-active @endif" type="button" role="tab" aria-label="{{ __('Slayt :n', ['n' => $i + 1]) }}" aria-selected="{{ $i === 0 ? 'true' : 'false' }}"></button>
             @endforeach
           </div>
-          @if (filled($heroSlides->first()['caption'] ?? null))
-            <p class="hero-caption" data-hero-caption>{{ $heroSlides->first()['caption'] }}</p>
-          @endif
-          <img class="medallion" src="{{ asset('img/medallion.svg') }}" alt="" width="56" height="56">
+          <button class="hero-arrow hero-next" type="button" aria-label="{{ __('Sonraki slayt') }}">›</button>
         </div>
-        @if ($heroSlides->count() > 1)
-          <div class="hero-controls">
-            <button class="hero-arrow hero-prev" type="button" aria-label="{{ __('Önceki slayt') }}">‹</button>
-            <div class="hero-dots" role="tablist" aria-label="{{ __('Hero slaytları') }}">
-              @foreach ($heroSlides as $i => $slide)
-                <button class="hero-dot @if ($i === 0) is-active @endif" type="button" role="tab" aria-label="{{ __('Slayt :n', ['n' => $i + 1]) }}" aria-selected="{{ $i === 0 ? 'true' : 'false' }}"></button>
-              @endforeach
-            </div>
-            <button class="hero-arrow hero-next" type="button" aria-label="{{ __('Sonraki slayt') }}">›</button>
-          </div>
-        @endif
-      </div>
+      @endif
+    </div>
+  </div>
+  <div class="wrap hero-campaign-copy reveal">
+    <p class="eyebrow"><span class="bar"></span>{{ tsetting('home.eyebrow', __('Bitkisel özlerle doğal bakım')) }}</p>
+    <img class="ornament" src="{{ asset('img/ornament-divider.svg') }}" alt="" width="220" height="22">
+    <h1 class="h1 s gold-shine">{{ tsetting('home.title', __('Sultanların güzelliğini, Torosların doğallığı ile keşfedin.')) }}</h1>
+    <p class="lead">{{ tsetting('home.lead', __('Zeytinyağlı sabunlardan cilt serumlarına, kendi tesisimizde 1995\'ten beri ürettiğimiz bakım ürünleri.')) }}</p>
+    <div class="actions">
+      <a class="btn btn-gold" href="{{ lroute('products') }}">{{ tsetting('home.cta', __('Ürünleri keşfet')) }}</a>
+      <a class="btn btn-gold-line" href="{{ lroute('dealer') }}">{{ __('Bayimiz olun') }}</a>
     </div>
   </div>
 </section>

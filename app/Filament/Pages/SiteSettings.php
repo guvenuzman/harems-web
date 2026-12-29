@@ -96,10 +96,10 @@ class SiteSettings extends Page
                 Tab::make('Ana sayfa')->icon(Heroicon::OutlinedHome)->schema([
                     FileUpload::make('home.hero_image')->label('Tek hero görseli (slayt yoksa)')->disk('uploads')->directory('home')->image()->maxSize(4096)
                         ->helperText('Slayt eklenirse bu görsel kullanılmaz. Hiçbiri yoksa mağazadan alınan 4 slayt gösterilir.'),
-                    Repeater::make('home.hero_slides')->label('Hero slaytları')->maxItems(6)->reorderable()->collapsible()
-                        ->helperText('Boş bırakılırsa haremsstore.com ana sayfasındaki slaytlar kullanılır.')
+                    Repeater::make('home.hero_slides')->label('Hero slaytları')->maxItems(12)->reorderable()->collapsible()
+                        ->helperText('Boş bırakılırsa ana sayfadaki 8 kampanya slaytı kullanılır. Görsel kırpılmadan, tamamı görünecek şekilde gösterilir.')
                         ->schema([
-                            FileUpload::make('image')->label('Görsel')->disk('uploads')->directory('home')->image()->required()->maxSize(4096),
+                            FileUpload::make('image')->label('Görsel')->disk('uploads')->directory('home')->image()->required()->maxSize(8192),
                             TextInput::make('url')->label('Bağlantı')->url()->placeholder('https://www.haremsstore.com/'),
                             TextInput::make('alt')->label('Görsel açıklaması')->maxLength(140),
                         ]),
