@@ -12,7 +12,7 @@ return [
         'ru' => ['name' => 'Русский', 'short' => 'RU', 'dir' => 'ltr'],
     ],
 
-    'enabled_locales' => array_filter(explode(',', env('SITE_LOCALES', 'tr,en'))),
+    'enabled_locales' => array_values(array_filter(explode(',', env('SITE_LOCALES', 'tr,en,ru,ar')))),
 
     'default_locale' => 'tr',
 
@@ -41,23 +41,23 @@ return [
     'home_category_tiles' => [
         'cilt-bakim-urunleri' => [
             'home' => true,
-            'label' => ['tr' => 'Cilt Bakım', 'en' => 'Skin Care'],
-            'subtitle' => ['tr' => 'Profesyonel Ürünler, Yağlar, Serumlar, Kremler', 'en' => 'Professional products, oils, serums, creams'],
+            'label' => ['tr' => 'Cilt Bakım', 'en' => 'Skin Care', 'ru' => 'Уход за кожей', 'ar' => 'العناية بالبشرة'],
+            'subtitle' => ['tr' => 'Profesyonel Ürünler, Yağlar, Serumlar, Kremler', 'en' => 'Professional products, oils, serums, creams', 'ru' => 'Профессиональный уход, масла, сыворотки, кремы', 'ar' => 'منتجات احترافية، زيوت، سيرومات، كريمات'],
         ],
         'sabun' => [
             'home' => true,
-            'label' => ['tr' => 'Sabunlar', 'en' => 'Soaps'],
-            'subtitle' => ['tr' => 'Katı Sabunlar - Süngerli Sabunlar', 'en' => 'Bar soaps - sponge soaps'],
+            'label' => ['tr' => 'Sabunlar', 'en' => 'Soaps', 'ru' => 'Мыло', 'ar' => 'الصابون'],
+            'subtitle' => ['tr' => 'Katı Sabunlar - Süngerli Sabunlar', 'en' => 'Bar soaps - sponge soaps', 'ru' => 'Твёрдое мыло — мыло с губкой', 'ar' => 'صابون صلب - صابون بإسفنجة'],
         ],
         'sac-bakim' => [
             'home' => true,
-            'label' => ['tr' => 'Saç Bakım Ürünleri', 'en' => 'Hair Care Products'],
-            'subtitle' => ['tr' => 'Şampuanlar - Saç Serumları & Yağları', 'en' => 'Shampoos - hair serums & oils'],
+            'label' => ['tr' => 'Saç Bakım Ürünleri', 'en' => 'Hair Care Products', 'ru' => 'Уход за волосами', 'ar' => 'العناية بالشعر'],
+            'subtitle' => ['tr' => 'Şampuanlar - Saç Serumları & Yağları', 'en' => 'Shampoos - hair serums & oils', 'ru' => 'Шампуни — сыворотки и масла для волос', 'ar' => 'شامبو - سيرومات وزيوت الشعر'],
         ],
         'vucut-bakim-urunleri' => [
             'home' => true,
-            'label' => ['tr' => 'Vücut Bakım', 'en' => 'Body Care'],
-            'subtitle' => ['tr' => 'El ve Vücut Kremleri, Ayak Bakım, İntim ve Masaj Yağları', 'en' => 'Hand and body creams, foot care, intimate care and massage oils'],
+            'label' => ['tr' => 'Vücut Bakım', 'en' => 'Body Care', 'ru' => 'Уход за телом', 'ar' => 'العناية بالجسم'],
+            'subtitle' => ['tr' => 'El ve Vücut Kremleri, Ayak Bakım, İntim ve Masaj Yağları', 'en' => 'Hand and body creams, foot care, intimate care and massage oils', 'ru' => 'Кремы для рук и тела, уход за стопами, интимный уход и массажные масла', 'ar' => 'كريمات اليدين والجسم، العناية بالقدمين، العناية الحميمة وزيوت التدليك'],
         ],
         'sakal-biyik-bakim' => [
             'home' => false,

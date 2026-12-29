@@ -54,12 +54,17 @@ class HaremsSiteTest extends TestCase
     public function test_pages_render_in_both_languages(): void
     {
         foreach (['/', '/urunler', '/markamiz', '/nereden-alinir', '/dunyada-harems', '/bayilik', '/distributorluk', '/iletisim',
-            '/en', '/en/products', '/en/our-brand', '/en/where-to-buy', '/en/harems-worldwide', '/en/dealership', '/en/distributorship', '/en/contact'] as $url) {
+            '/en', '/en/products', '/en/our-brand', '/en/where-to-buy', '/en/harems-worldwide', '/en/dealership', '/en/distributorship', '/en/contact',
+            '/ru', '/ru/products', '/ru/our-brand', '/ru/where-to-buy', '/ru/harems-worldwide', '/ru/dealership', '/ru/distributorship', '/ru/contact',
+            '/ar', '/ar/products', '/ar/our-brand', '/ar/where-to-buy', '/ar/harems-worldwide', '/ar/dealership', '/ar/distributorship', '/ar/contact'] as $url) {
             $this->get($url)->assertOk();
         }
         $this->get('/')->assertSee('Sultanların güzelliğini, Torosların doğallığı ile keşfedin.');
+        $this->get('/ru')->assertSee('lang="ru"', false)->assertSee('Продукция')->assertSee('>TR<', false)->assertSee('>EN<', false)->assertSee('>RU<', false)->assertSee('>AR<', false);
+        $this->get('/ar')->assertSee('lang="ar"', false)->assertSee('dir="rtl"', false)->assertSee('المنتجات')->assertSee('noto-naskh-arabic', false);
+        $this->get('/')->assertSee('hreflang="ru"', false)->assertSee('hreflang="ar"', false);
         $this->get('/urunler/yok-boyle')->assertNotFound();
-        $this->get('/sitemap.xml')->assertOk()->assertSee('/en/distributorship');
+        $this->get('/sitemap.xml')->assertOk()->assertSee('/en/distributorship')->assertSee('/ru/distributorship')->assertSee('/ar/distributorship');
     }
 
     public function test_store_sync_imports_products_prices_and_categories_and_keeps_panel_choices(): void
@@ -89,6 +94,9 @@ class HaremsSiteTest extends TestCase
         // Kategori süzgeci mağaza grubuna göre çalışır; kart tam ürün adresine gider.
         $this->get('/')->assertSee('Ürün Kategorilerimiz')->assertSee('Sabunlar')->assertSee('Katı Sabunlar - Süngerli Sabunlar')->assertSee('https://store.test/urunlerimiz/sabun/', false)->assertDontSee('Nar Sabunu 100 g')->assertDontSee('Öne çıkanlar')->assertDontSee('Mağazadaki kategoriler');
         $this->get('/en')->assertSee('Our Product Categories')->assertSee('Soaps')->assertSee('Bar soaps - sponge soaps');
+        $this->get('/ru')->assertSee('Наши категории')->assertSee('Мыло')->assertSee('Твёрдое мыло', false);
+        $this->get('/ru/products')->assertSee('Pomegranate Soap')->assertSee('Sabun');
+        $this->get('/ar/products')->assertSee('Pomegranate Soap')->assertSee('Sabun')->assertDontSee('صابون الرمان');
         $this->get('/urunler')->assertSee('Nar Sabunu 100 g')->assertSee('₺ 199,00')->assertSee('https://store.test/urun/urun-11/', false);
         $this->get('/urunler/sabun')->assertSee('Nar Sabunu 100 g')->assertSee('https://store.test/urunlerimiz/sabun/', false);
         $this->get('/urunler/serum')->assertDontSee('Nar Sabunu');
@@ -167,6 +175,15 @@ class HaremsSiteTest extends TestCase
         });
         $this->artisan('store:sync --if-due')->assertSuccessful();
         $this->assertSame(1, Product::count());
+    }
+
+    public function test_russian_and_arabic_fall_back_to_english_admin_content(): void
+    {
+        $page = \App\Models\Page::bySlug('markamiz');
+        $page->update(['title' => ['tr' => 'Markamız', 'en' => 'Our brand story']]);
+
+        $this->get('/ru/our-brand')->assertSee('Our brand story')->assertDontSee('Markamız');
+        $this->get('/ar/our-brand')->assertSee('Our brand story');
     }
 
     public function test_failed_sync_keeps_existing_products(): void

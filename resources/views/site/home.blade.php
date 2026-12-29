@@ -42,7 +42,7 @@
 <section class="trust" aria-label="{{ __('Rakamlar') }}">
   <div class="wrap trust-grid">
     @foreach ($stats as $item)
-      @php($label = $item['label'][app()->getLocale()] ?? $item['label'][config('site.default_locale')] ?? '')
+      @php($label = $item['label'][app()->getLocale()] ?? (in_array(app()->getLocale(), ['ru', 'ar'], true) ? ($item['label']['en'] ?? null) : null) ?? $item['label'][config('site.default_locale')] ?? '')
       <div class="trust-item reveal">
         <span class="s trust-value gold-shine">{{ $item['value'] }}</span>
         @if ($label)<span class="trust-label">{{ $label }}</span>@endif

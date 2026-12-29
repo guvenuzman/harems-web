@@ -22,6 +22,9 @@ trait HasTranslations
         $locale ??= app()->getLocale();
 
         $value = $values[$locale] ?? null;
+        if (blank($value) && in_array($locale, ['ru', 'ar'], true)) {
+            $value = $values['en'] ?? null;
+        }
         if (blank($value)) {
             $value = $values[config('site.default_locale')] ?? null;
         }

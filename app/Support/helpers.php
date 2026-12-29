@@ -37,7 +37,11 @@ if (! function_exists('tsetting')) {
     /** Çok dilli ayar ("home.title" gibi): geçerli dilin metni, boşsa $fallback (çeviri dosyasındaki varsayılan). */
     function tsetting(string $key, ?string $fallback = null): ?string
     {
-        $value = Setting::get("$key.".app()->getLocale());
+        $locale = app()->getLocale();
+        $value = Setting::get("$key.$locale");
+        if (blank($value) && in_array($locale, ['ru', 'ar'], true)) {
+            $value = Setting::get("$key.en");
+        }
 
         return filled($value) ? $value : $fallback;
     }

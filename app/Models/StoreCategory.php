@@ -98,7 +98,11 @@ class StoreCategory extends Model
             return null;
         }
         $locale = app()->getLocale();
-        $value = $values[$locale] ?? $values[config('site.default_locale')] ?? null;
+        $value = $values[$locale] ?? null;
+        if (blank($value) && in_array($locale, ['ru', 'ar'], true)) {
+            $value = $values['en'] ?? null;
+        }
+        $value ??= $values[config('site.default_locale')] ?? null;
 
         return filled($value) ? (string) $value : null;
     }

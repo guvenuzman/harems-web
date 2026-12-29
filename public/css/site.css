@@ -15,7 +15,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{margin:0;background:var(--night);color:var(--on-dark);font:400 16px/1.65 var(--f-body);overflow-x:clip}
-[dir=rtl] body{font-family:'Noto Sans Arabic',Tahoma,var(--f-body)}
+[dir=rtl] body{font-family:'Noto Naskh Arabic',Jost,Tahoma,sans-serif}
 img,svg,video{max-width:100%;display:block}
 a{color:var(--gold-text)}a:hover{color:var(--gold-3)}
 :focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
@@ -25,7 +25,10 @@ a{color:var(--gold-text)}a:hover{color:var(--gold-3)}
 
 /* Tipografi */
 .s{font-family:var(--f-display);font-weight:500}
-[dir=rtl] .s{font-family:Amiri,'Noto Naskh Arabic',serif}
+[dir=rtl] .s{font-family:'Noto Naskh Arabic',serif;letter-spacing:0}
+[dir=rtl] .h1,[dir=rtl] .h2,[dir=rtl] .h3,[dir=rtl] .eyebrow,[dir=rtl] .btn,[dir=rtl] .nav,[dir=rtl] .product .cat{letter-spacing:0}
+[dir=rtl] .eyebrow,[dir=rtl] .product .cat{text-transform:none}
+[dir=rtl] .gold-shine{letter-spacing:0}
 h1,h2,h3{margin:0}
 .h1{font-size:clamp(42px,6.4vw,76px);line-height:1.02;letter-spacing:-.02em}
 .h2{font-size:clamp(32px,4.6vw,54px);line-height:1.08;letter-spacing:-.015em}
