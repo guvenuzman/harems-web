@@ -69,7 +69,14 @@ class HaremsSiteTest extends TestCase
         $this->get('/ar')->assertSee('lang="ar"', false)->assertSee('dir="rtl"', false)->assertSee('المنتجات')->assertSee('noto-naskh-arabic', false);
         $this->get('/')->assertSee('hreflang="ru"', false)->assertSee('hreflang="ar"', false);
         $this->get('/urunler/yok-boyle')->assertNotFound();
-        $this->get('/sitemap.xml')->assertOk()->assertSee('/en/distributorship')->assertSee('/ru/distributorship')->assertSee('/ar/distributorship');
+        $this->get('/sitemap.xml')->assertOk()->assertSee('/en/distributorship')->assertSee('/ru/distributorship')->assertSee('/ar/distributorship')->assertSee('/kvkk')->assertSee('/cerez-politikasi');
+        $this->get('/kvkk')->assertOk()->assertSee('Harems Kozmetik Pazarlama Ltd. Şti.')->assertSee('Son güncelleme: 29.12.2026')->assertSee('Topçular, Aspendos Blv. No:157')->assertSee('info@haremskozmetik.com')->assertDontSee('[[CONTACT_ADDRESS]]')->assertDontSee('MERSIS');
+        $this->get('/cerez-politikasi')->assertOk()->assertSee('harems-kozmetik-session')->assertSee('XSRF-TOKEN')->assertSee('Son güncelleme: 29.12.2026');
+        $this->get('/')->assertSee('KVKK Aydınlatma Metni')->assertSee('Çerez Politikası');
+        $this->get('/bayilik')->assertSee('Aydınlatma metnini okudum.')->assertSee('/kvkk', false)->assertSee('/cerez-politikasi', false);
+        $this->get('/en/kvkk')->assertOk()->assertSee('the Turkish text prevails');
+        $this->get('/ru/cerez-politikasi')->assertOk()->assertSee('турецкого уведомления');
+        $this->get('/ar/kvkk')->assertOk()->assertSee('النص التركي');
         $this->get('/nereden-alinir')->assertOk()
             ->assertSee('Rossmann')
             ->assertSee('/img/channels/rossmann.svg', false)
