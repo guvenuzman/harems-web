@@ -1,9 +1,12 @@
 @php($r = request()->route()?->getName() ?? '')
 @php($alts = alternate_urls())
-<header class="site-header">
+<header class="site-header" id="site-header">
   <div class="wrap bar-in">
-    <a class="logo" href="{{ lroute('home') }}"><img src="{{ asset('img/harems-logo.png') }}" alt="Harem's Ottoman" width="132" height="32"><span class="sr-only">{{ __('Ana sayfa') }}</span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">{{ __('Menü') }}</button>
+    <a class="logo" href="{{ lroute('home') }}"><img src="{{ asset('img/harems-logo-gold.png') }}" alt="Harem's Ottoman" width="148" height="36"><span class="sr-only">{{ __('Ana sayfa') }}</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="{{ __('Menü') }}" data-menu-open="{{ __('Menü') }}" data-menu-close="{{ __('Menüyü kapat') }}">
+      <span class="menu-btn-bars" aria-hidden="true"></span>
+      <span class="menu-btn-label">{{ __('Menü') }}</span>
+    </button>
     <nav class="nav" id="main-nav" aria-label="{{ __('Ana menü') }}">
       @foreach (['products' => __('Ürünler'), 'brand' => __('Markamız'), 'stores' => __('Nereden alınır'), 'world' => __('Dünyada Harems'), 'dealer' => __('Bayilik'), 'contact' => __('İletişim')] as $name => $label)
         <a href="{{ lroute($name) }}" @if (str_ends_with($r, '.'.$name) || ($name === 'dealer' && str_ends_with($r, '.distributor'))) aria-current="page" @endif>{{ $label }}</a>
@@ -17,5 +20,4 @@
     </nav>
     @endif
   </div>
-  <div class="gold-line"></div>
 </header>

@@ -1,4 +1,4 @@
-<div class="grid tiles">
+<div class="grid channels">
   @foreach ($channels as $ch)
     @php($inner = $ch->logo ? '<img src="'.e(upload_url($ch->logo)).'" alt="'.e($ch->name).'" loading="lazy">' : e($ch->name))
     @if ($ch->url)

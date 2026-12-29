@@ -3,7 +3,7 @@
 Laravel 13 + Filament 5 ile yazılmış kurumsal site ve yönetim paneli. Harot Kozmetik sitesiyle aynı çekirdek, ama ayrı kurulum, ayrı veritabanı ve ayrı panel.
 
 - Ön yüz: TR (kök), EN (`/en`); AR ve RU altyapısı hazır, `SITE_LOCALES` ile açılır.
-- Ürün vitrini: `SITE_STORE_URL` mağazasının (haremsstore.com) WooCommerce Store API'sinden saatte bir çekilir (`php artisan store:sync`). Fiyat alınmaz, "Satın al" mağazaya gider.
+- Ürün vitrini: `SITE_STORE_URL` mağazasının (haremsstore.com) WooCommerce Store API'sinden çekilir (`php artisan store:sync`). Ad, görsel, kategori ve varsa fiyat alınır. Ana sayfa kategorileri, ürünler sayfası ürünleri gösterir. Kartlar ilgili ürün veya kategori sayfasına gider. `SITE_EXCLUDED_CATEGORY_SLUGS` ile kategori gizlenir. Zamanlayıcı her gece 03:15 Europe/Istanbul'da `store:sync --if-due` çalıştırır; son başarılı eşitlemeden 72 saat geçmediyse mağazaya gitmez. Canlıda cron her dakika `php artisan schedule:run` çalıştırmalıdır.
 - Formlar: yurt içi bayilik (`/bayilik`) ve uluslararası distribütörlük (`/distributorluk`); kayıt panelde, bildirim e-postası ve otomatik yanıt.
 - Panel: `/admin` (ürünler, koleksiyonlar, satış kanalları, sertifikalar, ülkeler, SSS, başvurular, site ayarları).
 - Derleme (npm/Vite) gerekmez: stiller `public/css`, betik `public/js`.

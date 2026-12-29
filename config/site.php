@@ -30,8 +30,39 @@ return [
         'contact' => ['tr' => 'iletisim', 'en' => 'contact'],
     ],
 
-    // Ürün vitrini bu WooCommerce mağazasından çekilir (Store API, anahtar gerekmez, fiyat alınmaz).
+    // Ürün vitrini bu WooCommerce mağazasından çekilir (Store API, anahtar gerekmez).
     'store_url' => rtrim(env('SITE_STORE_URL', 'https://haremsstore.com'), '/'),
+
+    // Sitede gösterilmeyen mağaza kategorileri. Alt kategoriler de gizlenir.
+    'excluded_category_slugs' => array_values(array_filter(array_map('trim', explode(',', env('SITE_EXCLUDED_CATEGORY_SLUGS', 'hamam-spa-sauna-wellness-urunleri'))))),
+
+    // Ana sayfa kategori kutuları. "home" false ise kutu yalnızca ana sayfada gizlenir.
+    // Etiket veya alt yazı yoksa mağazadaki kategori adı kullanılır.
+    'home_category_tiles' => [
+        'cilt-bakim-urunleri' => [
+            'home' => true,
+            'label' => ['tr' => 'Cilt Bakım', 'en' => 'Skin Care'],
+            'subtitle' => ['tr' => 'Profesyonel Ürünler, Yağlar, Serumlar, Kremler', 'en' => 'Professional products, oils, serums, creams'],
+        ],
+        'sabun' => [
+            'home' => true,
+            'label' => ['tr' => 'Sabunlar', 'en' => 'Soaps'],
+            'subtitle' => ['tr' => 'Katı Sabunlar - Süngerli Sabunlar', 'en' => 'Bar soaps - sponge soaps'],
+        ],
+        'sac-bakim' => [
+            'home' => true,
+            'label' => ['tr' => 'Saç Bakım Ürünleri', 'en' => 'Hair Care Products'],
+            'subtitle' => ['tr' => 'Şampuanlar - Saç Serumları & Yağları', 'en' => 'Shampoos - hair serums & oils'],
+        ],
+        'vucut-bakim-urunleri' => [
+            'home' => true,
+            'label' => ['tr' => 'Vücut Bakım', 'en' => 'Body Care'],
+            'subtitle' => ['tr' => 'El ve Vücut Kremleri, Ayak Bakım, İntim ve Masaj Yağları', 'en' => 'Hand and body creams, foot care, intimate care and massage oils'],
+        ],
+        'sakal-biyik-bakim' => [
+            'home' => false,
+        ],
+    ],
 
     // Yüklenen dosyalar için public/uploads (cPanel'de symlink gerekmez).
     'upload_disk' => 'uploads',
