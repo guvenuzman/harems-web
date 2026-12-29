@@ -16,12 +16,40 @@ class StoreCategory extends Model
 
     public function scopeRoots(Builder $q): Builder
     {
-        return $q->where('parent_woo_id', 0)->where('product_count', '>', 0)->orderBy('sort')->orderBy('name');
+        return $q->listed()->where('parent_woo_id', 0);
     }
 
     public function scopeListed(Builder $q): Builder
     {
-        return $q->where('product_count', '>', 0)->orderBy('sort')->orderBy('name');
+        $excluded = static::excludedSlugs();
+
+        return $q->where('product_count', '>', 0)
+            ->when($excluded, fn (Builder $w) => $w->whereNotIn('slug', $excluded))
+            ->orderBy('sort')->orderBy('name');
+    }
+
+    /** Yapılandırmadaki kategoriler ve onların alt kategorileri. */
+    public static function excludedSlugs(): array
+    {
+        $configured = array_values(array_filter(config('site.excluded_category_slugs', [])));
+        if (! $configured) {
+            return [];
+        }
+
+        $all = static::query()->get(['woo_id', 'parent_woo_id', 'slug']);
+        $ids = $all->whereIn('slug', $configured)->pluck('woo_id')->map(fn ($id) => (int) $id)->all();
+        $changed = true;
+        while ($changed) {
+            $changed = false;
+            foreach ($all as $row) {
+                if (in_array((int) $row->parent_woo_id, $ids, true) && ! in_array((int) $row->woo_id, $ids, true)) {
+                    $ids[] = (int) $row->woo_id;
+                    $changed = true;
+                }
+            }
+        }
+
+        return array_values(array_unique(array_merge($configured, $all->whereIn('woo_id', $ids)->pluck('slug')->all())));
     }
 
     /** Bu kategori ve alt kategorilerinin kısa adları. */

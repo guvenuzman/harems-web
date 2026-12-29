@@ -33,6 +33,9 @@ return [
     // Ürün vitrini bu WooCommerce mağazasından çekilir (Store API, anahtar gerekmez).
     'store_url' => rtrim(env('SITE_STORE_URL', 'https://haremsstore.com'), '/'),
 
+    // Sitede gösterilmeyen mağaza kategorileri. Alt kategoriler de gizlenir.
+    'excluded_category_slugs' => array_values(array_filter(array_map('trim', explode(',', env('SITE_EXCLUDED_CATEGORY_SLUGS', 'hamam-spa-sauna-wellness-urunleri'))))),
+
     // Yüklenen dosyalar için public/uploads (cPanel'de symlink gerekmez).
     'upload_disk' => 'uploads',
 ];

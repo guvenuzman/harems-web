@@ -19,7 +19,7 @@ class ManageProducts extends ManageRecords
     {
         $last = Setting::get('store_sync.at');
 
-        return 'Ürünler ve kategoriler '.config('site.store_url').' adresinden saatte bir otomatik çekilir. Fiyat mağazada varsa gösterilir.'
+        return 'Ürünler ve kategoriler '.config('site.store_url').' adresinden üç günde bir otomatik çekilir. Fiyat mağazada varsa gösterilir.'
             .($last ? ' Son eşitleme: '.Carbon::parse($last)->timezone('Europe/Istanbul')->format('d.m.Y H:i').'.' : '');
     }
 

@@ -19,16 +19,9 @@ class SiteController extends Controller
 
     public function home()
     {
-        $featured = Product::visible()->where('is_featured', true)->limit(8)->get();
-        if ($featured->isEmpty()) {
-            $featured = Product::visible()->limit(8)->get();
-        }
-        $storeCategories = StoreCategory::roots()->get();
-
         return view('site.home', [
             'collections' => ProductGroup::visible()->get(),
-            'storeCategories' => $storeCategories,
-            'featured' => $featured,
+            'storeCategories' => StoreCategory::roots()->get(),
             'channels' => SalesChannel::visible()->get(),
             'countries' => Country::visible()->get(),
             'brandPage' => Page::bySlug('markamiz'),

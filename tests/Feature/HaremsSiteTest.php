@@ -20,7 +20,7 @@ class HaremsSiteTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        config(['site.brand' => 'harems', 'site.store_url' => 'https://store.test']);
+        config(['site.brand' => 'harems', 'site.store_url' => 'https://store.test', 'site.excluded_category_slugs' => ['hamam-spa-sauna-wellness-urunleri']]);
         $this->seed(ContentSeeder::class);
     }
 
@@ -87,13 +87,64 @@ class HaremsSiteTest extends TestCase
         $this->assertSame(1, Product::count());
 
         // Kategori süzgeci mağaza grubuna göre çalışır; kart tam ürün adresine gider.
-        $this->get('/')->assertSee('Sabun')->assertSee('https://store.test/urunlerimiz/sabun/', false);
+        $this->get('/')->assertSee('Sabun')->assertSee('https://store.test/urunlerimiz/sabun/', false)->assertDontSee('Nar Sabunu 100 g')->assertDontSee('Öne çıkanlar');
         $this->get('/urunler')->assertSee('Nar Sabunu 100 g')->assertSee('₺ 199,00')->assertSee('https://store.test/urun/urun-11/', false);
         $this->get('/urunler/sabun')->assertSee('Nar Sabunu 100 g')->assertSee('https://store.test/urunlerimiz/sabun/', false);
         $this->get('/urunler/serum')->assertDontSee('Nar Sabunu');
         $this->get('/urunler/sabunlar')->assertNotFound();
         $this->get('/en/products')->assertSee('Pomegranate Soap');
         $this->get('/urunler')->assertDontSee('utm_source', false);
+    }
+
+    public function test_excluded_store_category_and_its_products_stay_off_the_site(): void
+    {
+        Http::fake(function ($request) {
+            if (str_contains($request->url(), '/products/categories')) {
+                return Http::response([
+                    ['id' => 1, 'name' => 'Sabun', 'slug' => 'sabun', 'parent' => 0, 'count' => 1, 'permalink' => 'https://store.test/urunlerimiz/sabun/', 'image' => null],
+                    ['id' => 29, 'name' => 'Hamam Spa Sauna Wellness Ürünleri', 'slug' => 'hamam-spa-sauna-wellness-urunleri', 'parent' => 0, 'count' => 1, 'permalink' => 'https://store.test/urunlerimiz/hamam-spa-sauna-wellness-urunleri/', 'image' => null],
+                    ['id' => 30, 'name' => 'Hamam Ürünleri', 'slug' => 'hamam-urunleri', 'parent' => 29, 'count' => 1, 'permalink' => 'https://store.test/urunlerimiz/hamam-spa-sauna-wellness-urunleri/hamam-urunleri/', 'image' => null],
+                ]);
+            }
+
+            $soap = $this->wooProduct(11, 'Nar Sabunu', 'sabun');
+            $hamam = $this->wooProduct(21, 'Hamam Kesesi', 'hamam-urunleri');
+            $hamam['categories'] = [
+                ['id' => 29, 'name' => 'Hamam Spa Sauna Wellness Ürünleri', 'slug' => 'hamam-spa-sauna-wellness-urunleri', 'link' => 'https://store.test/urunlerimiz/hamam-spa-sauna-wellness-urunleri/'],
+                ['id' => 30, 'name' => 'Hamam Ürünleri', 'slug' => 'hamam-urunleri', 'link' => 'https://store.test/urunlerimiz/hamam-spa-sauna-wellness-urunleri/hamam-urunleri/'],
+            ];
+
+            return Http::response([$soap, $hamam], 200, ['X-WP-TotalPages' => '1']);
+        });
+
+        $this->artisan('store:sync')->assertSuccessful();
+        $this->get('/')->assertSee('Sabun')->assertDontSee('Hamam Spa Sauna')->assertDontSee('Hamam Kesesi');
+        $this->get('/urunler')->assertSee('Nar Sabunu')->assertDontSee('Hamam Kesesi')->assertDontSee('Hamam Spa Sauna');
+        $this->get('/urunler/hamam-spa-sauna-wellness-urunleri')->assertNotFound();
+        $this->get('/urunler/hamam-urunleri')->assertNotFound();
+        $this->get('/sitemap.xml')->assertDontSee('hamam-spa-sauna-wellness-urunleri')->assertDontSee('hamam-urunleri');
+    }
+
+    public function test_scheduled_sync_skips_until_seventy_two_hours_pass(): void
+    {
+        \App\Models\Setting::put('store_sync', ['at' => now()->subHours(12)->toIso8601String(), 'count' => 1]);
+        Http::fake(fn () => Http::response('beklenmeyen', 500));
+        $this->artisan('store:sync --if-due')->expectsOutputToContain('atlandı')->assertSuccessful();
+        Http::assertNothingSent();
+
+        $this->travel(61)->hours();
+        Http::swap(new \Illuminate\Http\Client\Factory);
+        Http::fake(function ($request) {
+            if (str_contains($request->url(), '/products/categories')) {
+                return Http::response([
+                    ['id' => 1, 'name' => 'Sabun', 'slug' => 'sabun', 'parent' => 0, 'count' => 1, 'permalink' => 'https://store.test/urunlerimiz/sabun/', 'image' => null],
+                ]);
+            }
+
+            return Http::response([$this->wooProduct(11, 'Nar Sabunu', 'sabun')], 200, ['X-WP-TotalPages' => '1']);
+        });
+        $this->artisan('store:sync --if-due')->assertSuccessful();
+        $this->assertSame(1, Product::count());
     }
 
     public function test_failed_sync_keeps_existing_products(): void

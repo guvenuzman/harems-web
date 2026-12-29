@@ -25,7 +25,24 @@ class Product extends Model
 
     public function scopeVisible(Builder $q): Builder
     {
-        return $q->where('is_hidden', false)->orderByDesc('is_featured')->orderBy('sort')->orderBy('id');
+        return $q->where('is_hidden', false)->listedOnSite()->orderByDesc('is_featured')->orderBy('sort')->orderBy('id');
+    }
+
+    /** Yalnızca gizlenen kategorilerde duran ürünleri siteden çıkarır. */
+    public function scopeListedOnSite(Builder $q): Builder
+    {
+        $excluded = StoreCategory::excludedSlugs();
+        if (! $excluded) {
+            return $q;
+        }
+
+        $hidden = static::query()->get(['id', 'categories'])->filter(function (self $product) use ($excluded) {
+            $slugs = collect($product->categories ?? [])->pluck('slug')->filter()->all();
+
+            return $slugs && ! array_diff($slugs, $excluded);
+        })->pluck('id');
+
+        return $hidden->isEmpty() ? $q : $q->whereNotIn('id', $hidden);
     }
 
     /** Koleksiyonun WooCommerce kategorilerinden birine giren ürünler. */

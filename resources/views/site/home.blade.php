@@ -82,23 +82,6 @@
 </section>
 @endif
 
-@if ($featured->count())
-<section class="sec products-sec">
-  <div class="wrap">
-    <div class="head-row reveal">
-      <div>
-        <p class="eyebrow">{{ __('Ürünler') }}</p>
-        <h2 class="h2 s gold-shine">{{ __('Öne çıkanlar') }}</h2>
-      </div>
-      <a class="link" href="{{ config('site.store_url') }}" target="_blank" rel="noopener">{{ __(':store\'da tümünü gör', ['store' => parse_url(config('site.store_url'), PHP_URL_HOST)]) }} ↗</a>
-    </div>
-    <div class="grid products">
-      @foreach ($featured as $p) @include('sections.product-card') @endforeach
-    </div>
-  </div>
-</section>
-@endif
-
 <section class="sec dark rel story-sec">
   <div class="pat pat-grid" aria-hidden="true"></div>
   <div class="wrap grid g-story rel">
